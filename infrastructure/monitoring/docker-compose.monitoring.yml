@@ -1,0 +1,99 @@
+# =============================================================================
+# Sentinel AI — Private Production Observability Stack (PREPARATION ONLY)
+# =============================================================================
+# Bind strictly to 127.0.0.1 / private management network (never public internet).
+# =============================================================================
+
+services:
+  prometheus:
+    image: prom/prometheus:v3.2.1
+    container_name: sentinel-prod-prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--storage.tsdb.retention.time=30d"
+      - "--web.enable-lifecycle"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./alert_rules.yml:/etc/prometheus/alert_rules.yml:ro
+      - sentinel_prod_prom_data:/prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+    networks:
+      - sentinel_prod_mgmt
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  alertmanager:
+    image: prom/alertmanager:v0.28.1
+    container_name: sentinel-prod-alertmanager
+    command:
+      - "--config.file=/etc/alertmanager/alertmanager.yml"
+      - "--storage.path=/alertmanager"
+    volumes:
+      - ./alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - sentinel_prod_alertmanager_data:/alertmanager
+    ports:
+      - "127.0.0.1:9093:9093"
+    networks:
+      - sentinel_prod_mgmt
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  blackbox-exporter:
+    image: prom/blackbox-exporter:v0.26.0
+    container_name: sentinel-prod-blackbox
+    command:
+      - "--config.file=/etc/blackbox_exporter/config.yml"
+    volumes:
+      - ./blackbox.yml:/etc/blackbox_exporter/config.yml:ro
+    networks:
+      - sentinel_prod_mgmt
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  postgres-exporter:
+    image: prometheuscommunity/postgres-exporter:v0.16.0
+    container_name: sentinel-prod-pg-exporter
+    environment:
+      DATA_SOURCE_NAME: ${MONITORING_PG_DSN:?MONITORING_PG_DSN must be set via Secrets Manager}
+    networks:
+      - sentinel_prod_mgmt
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  redis-exporter:
+    image: oliver006/redis_exporter:v1.67.0-alpine
+    container_name: sentinel-prod-redis-exporter
+    environment:
+      REDIS_ADDR: ${MONITORING_REDIS_ADDR:?MONITORING_REDIS_ADDR must be set}
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD must be set}
+    networks:
+      - sentinel_prod_mgmt
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  celery-exporter:
+    image: danihodovic/celery-exporter:0.10.2
+    container_name: sentinel-prod-celery-exporter
+    environment:
+      CE_BROKER_URL: ${CELERY_BROKER_URL:?CELERY_BROKER_URL must be set}
+    networks:
+      - sentinel_prod_mgmt
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+networks:
+  sentinel_prod_mgmt:
+    driver: bridge
+    internal: true
+
+volumes:
+  sentinel_prod_prom_data:
+  sentinel_prod_alertmanager_data:

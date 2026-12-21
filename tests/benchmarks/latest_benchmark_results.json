@@ -1,0 +1,5081 @@
+{
+  "environment": {
+    "staging_mode": "isolated_staging_sqlite_db",
+    "llm_provider_configured": "disabled",
+    "llm_active": false,
+    "llm_fast_model": "gpt-4o-mini",
+    "llm_reasoning_model": "gpt-4o",
+    "semgrep_cli_installed": false,
+    "pip_audit_engine_implemented": false,
+    "duplicate_code_engine_implemented": false,
+    "ai_detection_engine_implemented": false,
+    "supported_languages": [
+      "python"
+    ]
+  },
+  "summary_metrics": {
+    "overall_including_all_suites": {
+      "tp": 26,
+      "fp": 11,
+      "fn": 11,
+      "precision": 0.7027,
+      "recall": 0.7027,
+      "f1": 0.7027,
+      "fnr": 0.2973
+    },
+    "python_only": {
+      "tp": 26,
+      "fp": 11,
+      "fn": 10,
+      "precision": 0.7027,
+      "recall": 0.7222,
+      "f1": 0.7123,
+      "fnr": 0.2778
+    },
+    "finding_fpr_of_reported": 0.2973,
+    "clean_control_case_fpr": 0.2222,
+    "clean_controls_passed": "7/9",
+    "case_exact_detection_accuracy": 0.5758,
+    "case_partial_or_exact_accuracy": 0.7273,
+    "severity_classification_accuracy": 0.8462,
+    "severity_matches": "22/26",
+    "fix_metrics": {
+      "fixable_expected_findings": 10,
+      "fixes_generated": 10,
+      "sentinel_sandbox_verified": 9,
+      "functional_preserved": "7/10",
+      "security_improved": "6/10",
+      "no_new_static_regressions": "6/10",
+      "effective_fix_acceptance_rate": 0.7
+    },
+    "performance": {
+      "case_latency_min_ms": 1158,
+      "case_latency_p50_ms": 1207,
+      "case_latency_p95_ms": 1312,
+      "case_latency_max_ms": 1629,
+      "total_llm_calls": 0,
+      "total_tokens_consumed": 0
+    }
+  },
+  "suite_metrics": {
+    "ai_provenance": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.8333,
+      "recall": 1.0,
+      "f1": 0.9091,
+      "fnr": 0.0,
+      "cases": 5,
+      "severity_accuracy": 0.8
+    },
+    "bug": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fnr": 0.0,
+      "cases": 3,
+      "severity_accuracy": 1.0
+    },
+    "dependency": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fnr": 1.0,
+      "cases": 2,
+      "severity_accuracy": null
+    },
+    "duplication": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fnr": 1.0,
+      "cases": 2,
+      "severity_accuracy": null
+    },
+    "logic": {
+      "tp": 2,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.6667,
+      "recall": 0.6667,
+      "f1": 0.6667,
+      "fnr": 0.3333,
+      "cases": 4,
+      "severity_accuracy": 1.0
+    },
+    "multilingual": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fnr": 1.0,
+      "cases": 1,
+      "severity_accuracy": null
+    },
+    "performance": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571,
+      "fnr": 0.25,
+      "cases": 3,
+      "severity_accuracy": 1.0
+    },
+    "quality": {
+      "tp": 4,
+      "fp": 3,
+      "fn": 0,
+      "precision": 0.5714,
+      "recall": 1.0,
+      "f1": 0.7273,
+      "fnr": 0.0,
+      "cases": 4,
+      "severity_accuracy": 1.0
+    },
+    "security": {
+      "tp": 8,
+      "fp": 6,
+      "fn": 2,
+      "precision": 0.5714,
+      "recall": 0.8,
+      "f1": 0.6667,
+      "fnr": 0.2,
+      "cases": 6,
+      "severity_accuracy": 0.625
+    },
+    "syntax_runtime": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6667,
+      "fnr": 0.5,
+      "cases": 3,
+      "severity_accuracy": 1.0
+    }
+  },
+  "cases": [
+    {
+      "case_id": "TC-001",
+      "suite": "bug",
+      "language": "python",
+      "provenance_origin": "human_written",
+      "expected_ai_origin": null,
+      "expected_count": 1,
+      "actual_count": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "severity_matches": 1,
+      "severity_total": 1,
+      "detection_status": "PASS",
+      "latency_ms": 1629,
+      "quality_score": 95.5,
+      "token_usage": {
+        "mode": "deterministic_fallback",
+        "budget_tokens": 40000,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "calls": 0,
+        "models_used": [],
+        "agents_executed": [
+          "coordinator",
+          "bug_analyst",
+          "security_analyst",
+          "performance_analyst",
+          "code_quality_analyst",
+          "verification_agent",
+          "test_analyst",
+          "report_agent"
+        ],
+        "rejected_ungrounded_count": 0,
+        "quality_metrics": {
+          "functions_analyzed": 1.0,
+          "avg_complexity": 1.0,
+          "max_complexity": 1.0
+        },
+        "architecture_impact": {
+          "modules_count": 1,
+          "edges_count": 0,
+          "circular_dependencies": [],
+          "high_fan_in_modules": [],
+          "summary": "Single-module or empty dependency graph."
+        },
+        "test_gaps": [
+          {
+            "file_path": "app/cart.py",
+            "function_name": "add_cart_item",
+            "start_line": 1,
+            "end_line": 3,
+            "reason": "Function resides in a module with active findings and has no detected test calls.",
+            "priority": "high"
+          }
+        ],
+        "report_summary": {
+          "executive_summary": "Quality Score 95.5/100 across 1 Python module(s). Detected 1 verified finding(s): 0 critical, 0 high, 1 medium, 0 low, 0 info. Identified 1 untested function gap(s).",
+          "priority_actions": [
+            "FIND-001 (MEDIUM) app/cart.py:1 \u2014 Mutable default argument in function 'add_cart_item'"
+          ],
+          "severity_counts": {
+            "critical": 0,
+            "high": 0,
+            "medium": 1,
+            "low": 0,
+            "info": 0
+          },
+          "quality_gate": {
+            "passed": true,
+            "evaluated_gates": [],
+            "violations": []
+          }
+        },
+        "applied_rules_count": 0,
+        "applied_learnings_count": 0,
+        "applied_learnings": [],
+        "quality_gate": {
+          "passed": true,
+          "evaluated_gates": [],
+          "violations": []
+        },
+        "cache_hit": false
+      },
+      "expected_summary": [
+        {
+          "category": "bug_risk",
+          "severity": "medium",
+          "file_path": "app/cart.py",
+          "line_range": [
+            1,
+            1
+          ],
+          "description": "Mutable default list argument shared across calls",
+          "rule_hints": [
+            "PY-MUTABLE-DEFAULT",
+            "RUFF-B006"
+          ],
+          "cwe_id": null,
+          "fixable_expected": true
+        }
+      ],
+      "actual_findings": [
+        {
+          "code": "FIND-001",
+          "engine": "bug_analyst",
+          "category": "bug_risk",
+          "title": "Mutable default argument in function 'add_cart_item'",
+          "severity": "medium",
+          "confidence": 0.95,
+          "file_path": "app/cart.py",
+          "start_line": 1,
+          "end_line": 1,
+          "cwe_id": null,
+          "rule_ids": [
+            "PY-MUTABLE-DEFAULT"
+          ],
+          "verification_status": "evidence_supported"
+        }
+      ],
+      "false_positives": [],
+      "false_negatives": [],
+      "fix_evaluations": [
+        {
+          "case_id": "TC-001",
+          "finding_code": "FIND-001",
+          "finding_title": "Mutable default argument in function 'add_cart_item'",
+          "fix_generated": true,
+          "patch_applies_cleanly": true,
+          "sentinel_repro_failed_before": true,
+          "sentinel_verify_passed": true,
+          "functional_before_passed": false,
+          "functional_after_passed": true,
+          "functional_preserved": true,
+          "security_improved": true,
+          "introduced_new_findings": [],
+          "notes": "before_test_failed: __________ test_cart_isolation _____________________________\n\n    def test_cart_isolation():\n        first = add_cart_item('apple')\n        second = add_cart_it"
+        }
+      ],
+      "ai_detection_output": {}
+    },
+    {
+      "case_id": "TC-002",
+      "suite": "bug",
+      "language": "python",
+      "provenance_origin": "human_written",
+      "expected_ai_origin": null,
+      "expected_count": 1,
+      "actual_count": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "severity_matches": 1,
+      "severity_total": 1,
+      "detection_status": "PASS",
+      "latency_ms": 1312,
+      "quality_score": 95.5,
+      "token_usage": {
+        "mode": "deterministic_fallback",
+        "budget_tokens": 40000,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "calls": 0,
+        "models_used": [],
+        "agents_executed": [
+          "coordinator",
+          "bug_analyst",
+          "security_analyst",
+          "performance_analyst",
+          "code_quality_analyst",
+          "verification_agent",
+          "test_analyst",
+          "report_agent"
+        ],
+        "rejected_ungrounded_count": 0,
+        "quality_metrics": {
+          "functions_analyzed": 1.0,
+          "avg_complexity": 2.0,
+          "max_complexity": 2.0
+        },
+        "architecture_impact": {
+          "modules_count": 1,
+          "edges_count": 0,
+          "circular_dependencies": [],
+          "high_fan_in_modules": [],
+          "summary": "Single-module or empty dependency graph."
+        },
+        "test_gaps": [
+          {
+            "file_path": "app/parser.py",
+            "function_name": "parse_int",
+            "start_line": 1,
+            "end_line": 5,
+            "reason": "Function resides in a module with active findings and has no detected test calls.",
+            "priority": "high"
+          }
+        ],
+        "report_summary": {
+          "executive_summary": "Quality Score 95.5/100 across 1 Python module(s). Detected 1 verified finding(s): 0 critical, 0 high, 1 medium, 0 low, 0 info. Identified 1 untested function gap(s).",
+          "priority_actions": [
+            "FIND-001 (MEDIUM) app/parser.py:4 \u2014 Bare except clause catches system-exiting exceptions"
+          ],
+          "severity_counts": {
+            "critical": 0,
+            "high": 0,
+            "medium": 1,
+            "low": 0,
+            "info": 0
+          },
+          "quality_gate": {
+            "passed": true,
+            "evaluated_gates": [],
+            "violations": []
+          }
+        },
+        "applied_rules_count": 0,
+        "applied_learnings_count": 0,
+        "applied_learnings": [],
+        "quality_gate": {
+          "passed": true,
+          "evaluated_gates": [],
+          "violations": []
+        },
+        "cache_hit": false
+      },
+      "expected_summary": [
+        {
+          "category": "error_handling",
+          "severity": "medium",
+          "file_path": "app/parser.py",
+          "line_range": [
+            4,
+            5
+          ],
+          "description": "Bare except swallows KeyboardInterrupt and SystemExit",
+          "rule_hints": [
+            "PY-BARE-EXCEPT",
+            "RUFF-E722"
+          ],
+          "cwe_id": null,
+          "fixable_expected": true
+        }
+      ],
+      "actual_findings": [
+        {
+          "code": "FIND-001",
+          "engine": "bug_analyst",
+          "category": "error_handling",
+          "title": "Bare except clause catches system-exiting exceptions",
+          "severity": "medium",
+          "confidence": 0.95,
+          "file_path": "app/parser.py",
+          "start_line": 4,
+          "end_line": 5,
+          "cwe_id": null,
+          "rule_ids": [
+            "PY-BARE-EXCEPT"
+          ],
+          "verification_status": "evidence_supported"
+        }
+      ],
+      "false_positives": [],
+      "false_negatives": [],
+      "fix_evaluations": [
+        {
+          "case_id": "TC-002",
+          "finding_code": "FIND-001",
+          "finding_title": "Bare except clause catches system-exiting exceptions",
+          "fix_generated": true,
+          "patch_applies_cleanly": true,
+          "sentinel_repro_failed_before": true,
+          "sentinel_verify_passed": true,
+          "functional_before_passed": false,
+          "functional_after_passed": true,
+          "functional_preserved": true,
+          "security_improved": false,
+          "introduced_new_findings": [
+            "RUFF-BLE001 (app/parser.py:4)"
+          ],
+          "notes": "before_test_failed: 100%]\n================================== FAILURES ===================================\n____________________ test_keyboard_interrupt_not_swallowed _______________"
+        }
+      ],
+      "ai_detection_output": {}
+    },
+    {
+      "case_id": "TC-003",
+      "suite": "syntax_runtime",
+      "language": "python",
+      "provenance_origin": "human_written",
+      "expected_ai_origin": null,
+      "expected_count": 1,
+      "actual_count": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "severity_matches": 1,
+      "severity_total": 1,
+      "detection_status": "PASS",
+      "latency_ms": 1204,
+      "quality_score": 90.0,
+      "token_usage": {
+        "mode": "deterministic_fallback",
+        "budget_tokens": 40000,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "calls": 0,
+        "models_used": [],
+        "agents_executed": [
+          "coordinator",
+          "bug_analyst",
+          "security_analyst",
+          "performance_analyst",
+          "code_quality_analyst",
+          "verification_agent",
+          "test_analyst",
+          "report_agent"
+        ],
+        "rejected_ungrounded_count": 0,
+        "quality_metrics": {
+          "functions_analyzed": 1.0,
+          "avg_complexity": 1.0,
+          "max_complexity": 1.0
+        },
+        "architecture_impact": {
+          "modules_count": 1,
+          "edges_count": 0,
+          "circular_dependencies": [],
+          "high_fan_in_modules": [],
+          "summary": "Single-module or empty dependency graph."
+        },
+        "test_gaps": [
+          {
+            "file_path": "app/billing.py",
+            "function_name": "compute_total",
+            "start_line": 1,
+            "end_line": 2,
+            "reason": "Function resides in a module with active findings and has no detected test calls.",
+            "priority": "high"
+          }
+        ],
+        "report_summary": {
+          "executive_summary": "Quality Score 90.0/100 across 1 Python module(s). Detected 1 verified finding(s): 0 critical, 1 high, 0 medium, 0 low, 0 info. Identified 1 untested function gap(s).",
+          "priority_actions": [
+            "FIND-001 (HIGH) app/billing.py:2 \u2014 [F821] Undefined name `tax_rate`"
+          ],
+          "severity_counts": {
+            "critical": 0,
+            "high": 1,
+            "medium": 0,
+            "low": 0,
+            "info": 0
+          },
+          "quality_gate": {
+            "passed": true,
+            "evaluated_gates": [],
+            "violations": []
+          }
+        },
+        "applied_rules_count": 0,
+        "applied_learnings_count": 0,
+        "applied_learnings": [],
+        "quality_gate": {
+          "passed": true,
+          "evaluated_gates": [],
+          "violations": []
+        },
+        "cache_hit": false
+      },
+      "expected_summary": [
+        {
+          "category": "bug_risk",
+          "severity": "high",
+          "file_path": "app/billing.py",
+          "line_range": [
+            2,
+            2
+          ],
+          "description": "Undefined name 'tax_rate' raises NameError at runtime",
+          "rule_hints": [
+            "RUFF-F821"
+          ],
+          "cwe_id": null,
+          "fixable_expected": false
+        }
+      ],
+      "actual_findings": [
+        {
+          "code": "FIND-001",
+          "engine": "bug_analyst",
+          "category": "bug_risk",
+          "title": "[F821] Undefined name `tax_rate`",
+          "severity": "high",
+          "confidence": 0.9,
+          "file_path": "app/billing.py",
+          "start_line": 2,
+          "end_line": 2,
+          "cwe_id": null,
+          "rule_ids": [
+            "RUFF-F821"
+          ],
+          "verification_status": "evidence_supported"
+        }
+      ],
+      "false_positives": [],
+      "false_negatives": [],
+      "fix_evaluations": [],
+      "ai_detection_output": {}
+    },
+    {
+      "case_id": "TC-004",
+      "suite": "syntax_runtime",
+      "language": "python",
+      "provenance_origin": "human_written",
+      "expected_ai_origin": null,
+      "expected_count": 1,
+      "actual_count": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "severity_matches": 1,
+      "severity_total": 1,
+      "detection_status": "PASS",
+      "latency_ms": 1158,
+      "quality_score": 90.0,
+      "token_usage": {
+        "mode": "deterministic_fallback",
+        "budget_tokens": 40000,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "calls": 0,
+        "models_used": [],
+        "agents_executed": [
+          "coordinator",
+          "bug_analyst",
+          "security_analyst",
+          "performance_analyst",
+          "code_quality_analyst",
+          "verification_agent",
+          "test_analyst",
+          "report_agent"
+        ],
+        "rejected_ungrounded_count": 0,
+        "quality_metrics": {
+          "functions_analyzed": 0.0,
+          "avg_complexity": 0.0,
+          "max_complexity": 0.0
+        },
+        "architecture_impact": {
+          "modules_count": 1,
+          "edges_count": 0,
+          "circular_dependencies": [],
+          "high_fan_in_modules": [],
+          "summary": "Single-module or empty dependency graph."
+        },
+        "test_gaps": [],
+        "report_summary": {
+          "executive_summary": "Quality Score 90.0/100 across 1 Python module(s). Detected 1 verified finding(s): 0 critical, 1 high, 0 medium, 0 low, 0 info. Identified 0 untested function gap(s).",
+          "priority_actions": [
+            "FIND-001 (HIGH) app/broken.py:1 \u2014 Python syntax error: expected ':'"
+          ],
+          "severity_counts": {
+            "critical": 0,
+            "high": 1,
+            "medium": 0,
+            "low": 0,
+            "info": 0
+          },
+          "quality_gate": {
+            "passed": true,
+            "evaluated_gates": [],
+            "violations": []
+          }
+        },
+        "applied_rules_count": 0,
+        "applied_learnings_count": 0,
+        "applied_learnings": [],
+        "quality_gate": {
+          "passed": true,
+          "evaluated_gates": [],
+          "violations": []
+        },
+        "cache_hit": false
+      },
+      "expected_summary": [
+        {
+          "category": "syntax_error",
+          "severity": "high",
+          "file_path": "app/broken.py",
+          "line_range": [
+            1,
+            1
+          ],
+          "description": "Invalid Python syntax prevents module compilation",
+          "rule_hints": [
+            "PY-SYNTAX"
+          ],
+          "cwe_id": null,
+          "fixable_expected": false
+        }
+      ],
+      "actual_findings": [
+        {
+          "code": "FIND-001",
+          "engine": "bug_analyst",
+          "category": "syntax_error",
+          "title": "Python syntax error: expected ':'",
+          "severity": "high",
+          "confidence": 1.0,
+          "file_path": "app/broken.py",
+          "start_line": 1,
+          "end_line": 1,
+          "cwe_id": null,
+          "rule_ids": [
+            "PY-SYNTAX"
+          ],
+          "verification_status": "evidence_supported"
+        }
+      ],
+      "false_positives": [],
+      "false_negatives": [],
+      "fix_evaluations": [],
+      "ai_detection_output": {}
+    },
+    {
+      "case_id": "TC-005",
+      "suite": "syntax_runtime",
+      "language": "python",
+      "provenance_origin": "human_written",
+      "expected_ai_origin": null,
+      "expected_count": 2,
+      "actual_count": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "severity_matches": 0,
+      "severity_total": 0,
+      "detection_status": "FAIL",
+      "latency_ms": 1193,
+      "quality_score": 100.0,
+      "token_usage": {
+        "mode": "deterministic_fallback",
+        "budget_tokens": 40000,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "calls": 0,
+        "models_used": [],
+        "agents_executed": [
+          "coordinator",
+          "bug_analyst",
+          "security_analyst",
+          "performance_analyst",
+          "code_quality_analyst",
+          "verification_agent",
+          "test_analyst",
+          "report_agent"
+        ],
+        "rejected_ungrounded_count": 0,
+        "quality_metrics": {
+          "functions_analyzed": 2.0,
+          "avg_complexity": 1.0,
+          "max_complexity": 1.0
+        },
+        "architecture_impact": {
+          "modules_count": 1,
+          "edges_count": 0,
+          "circular_dependencies": [],
+          "high_fan_in_modules": [],
+          "summary": "Single-module or empty dependency graph."
+        },
+        "test_gaps": [
+          {
+            "file_path": "app/metrics.py",
+            "function_name": "compute_average",
+            "start_line": 1,
+            "end_line": 2,
+            "reason": "Project snapshot includes no test files covering this function.",
+            "priority": "medium"
+          },
+          {
+            "file_path": "app/metrics.py",
+            "function_name": "normalized_username",
+            "start_line": 4,
+            "end_line": 5,
+            "reason": "Project snapshot includes no test files covering this function.",
+            "priority": "medium"
+          }
+        ],
+        "report_summary": {
+          "executive_summary": "Quality Score 100.0/100 across 1 Python module(s). Detected 0 verified finding(s): 0 critical, 0 high, 0 medium, 0 low, 0 info. Identified 2 untested function gap(s).",
+          "priority_actions": [],
+          "severity_counts": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0,
+            "info": 0
+          },
+          "quality_gate": {
+            "passed": true,
+            "evaluated_gates": [],
+            "violations": []
+          }
+        },
+        "applied_rules_count": 0,
+        "applied_learnings_count": 0,
+        "applied_learnings": [],
+        "quality_gate": {
+          "passed": true,
+          "evaluated_gates": [],
+          "violations": []
+        },
+        "cache_hit": false
+      },
+      "expected_summary": [
+        {
+          "category": "bug_risk",
+          "severity": "medium",
+          "file_path": "app/metrics.py",
+          "line_range": [
+            2,
+            2
+          ],
+          "description": "Unguarded division by len(values) raises ZeroDivisionError on empty list",
+          "rule_hints": [],
+          "cwe_id": null,
+          "fixable_expected": false
+        },
+        {
+          "category": "bug_risk",
+          "severity": "medium",
+          "file_path": "app/metrics.py",
+          "line_range": [
+            5,
+            5
+          ],
+          "description": "Chained .strip() on dict.get() raises AttributeError when key missing/None",
+          "rule_hints": [],
+          "cwe_id": null,
+          "fixable_expected": false
+        }
+      ],
+      "actual_findings": [],
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "case_id": "TC-005",
+          "file_path": "app/metrics.py",
+          "line_range": [
+            2,
+            2
+          ],
+          "category": "bug_risk",
+          "severity": "medium",
+          "description": "Unguarded division by len(values) raises ZeroDivisionError on empty list"
+        },
+        {
+          "case_id": "TC-005",
+          "file_path": "app/metrics.py",
+          "line_range": [
+            5,
+            5
+          ],
+          "category": "bug_risk",
+          "severity": "medium",
+          "description": "Chained .strip() on dict.get() raises AttributeError when key missing/None"
+        }
+      ],
+      "fix_evaluations": [],
+      "ai_detection_output": {}
+    },
+    {
+      "case_id": "TC-006",
+      "suite": "bug",
+      "language": "python",
+      "provenance_origin": "human_written",
+      "expected_ai_origin": null,
+      "expected_count": 0,
+      "actual_count": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "severity_matches": 0,
+      "severity_total": 0,
+      "detection_status": "TN_PASS",
+      "latency_ms": 1193,
+      "quality_score": 100.0,
+      "token_usage": {
+        "mode": "deterministic_fallback",
+        "budget_tokens": 40000,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "calls": 0,
+        "models_used": [],
+        "agents_executed": [
+          "coordinator",
+          "bug_analyst",
+          "security_analyst",
+          "performance_analyst",
+          "code_quality_analyst",
+          "verification_agent",
+          "test_analyst",
+          "report_agent"
+        ],
+        "rejected_ungrounded_count": 0,
+        "quality_metrics": {
+          "functions_analyzed": 2.0,
+          "avg_complexity": 2.0,
+          "max_complexity": 2.0
+        },
+        "architecture_impact": {
+          "modules_count": 1,
+          "edges_count": 0,
+          "circular_dependencies": [],
+          "high_fan_in_modules": [],
+          "summary": "Single-module or empty dependency graph."
+        },
+        "test_gaps": [
+          {
+            "file_path": "app/safe_cart.py",
+            "function_name": "add_cart_item",
+            "start_line": 3,
+            "end_line": 7,
+            "reason": "Project snapshot includes no test files covering this function.",
+            "priority": "medium"
+          },
+          {
+            "file_path": "app/safe_cart.py",
+            "function_name": "parse_int",
+            "start_line": 9,
+            "end_line": 14,
+            "reason": "Project snapshot includes no test files covering this function.",
+            "priority": "medium"
+          }
+        ],
+        "report_summary": {
+          "executive_summary": "Quality Score 100.0/100 across 1 Python module(s). Detected 0 verified finding(s): 0 critical, 0 high, 0 medium, 0 low, 0 info. Identified 2 untested function gap(s).",
+          "priority_actions": [],
+          "severity_counts": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0,
+            "info": 0
+          },
+          "quality_gate": {
+            "passed": true,
+            "evaluated_gates": [],
+            "violations": []
+          }
+        },
+        "applied_rules_count": 0,
+        "applied_learnings_count": 0,
+        "applied_learnings": [],
+        "quality_gate": {
+          "passed": true,
+          "evaluated_gates": [],
+          "violations": []
+        },
+        "cache_hit": false
+      },
+      "expected_summary": [],
+      "actual_findings": [],
+      "false_positives": [],
+      "false_negatives": [],
+      "fix_evaluations": [],
+      "ai_detection_output": {}
+    },
+    {
+      "case_id": "TC-007",
+      "suite": "logic",
+      "language": "python",
+      "provenance_origin": "human_written",
+      "expected_ai_origin": null,
+      "expected_count": 1,
+      "actual_count": 2,
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "severity_matches": 1,
+      "severity_total": 1,
+      "detection_status": "PARTIAL",
+      "latency_ms": 1230,
+      "quality_score": 88.5,
+      "token_usage": {
+        "mode": "deterministic_fallback",
+        "budget_tokens": 40000,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "calls": 0,
+        "models_used": [],
+        "agents_executed": [
+          "coordinator",
+          "bug_analyst",
+          "security_analyst",
+          "performance_analyst",
+          "code_quality_analyst",
+          "verification_agent",
+          "test_analyst",
+          "report_agent"
+        ],
+        "rejected_ungrounded_count": 0,
+        "quality_metrics": {
+          "functions_analyzed": 0.0,
+          "avg_complexity": 0.0,
+          "max_complexity": 0.0
+        },
+        "architecture_impact": {
+          "modules_count": 1,
+          "edges_count": 0,
+          "circular_dependencies": [],
+          "high_fan_in_modules": [],
+          "summary": "Single-module or empty dependency graph."
+        },
+        "test_gaps": [],
+        "report_summary": {
+          "executive_summary": "Quality Score 88.5/100 across 1 Python module(s). Detected 2 verified finding(s): 0 critical, 1 high, 0 medium, 1 low, 0 info. Identified 0 untested function gap(s).",
+          "priority_actions": [
+            "FIND-001 (HIGH) app/config_map.py:4 \u2014 Duplicate dictionary key 'viewer'",
+            "FIND-002 (LOW) app/config_map.py:4 \u2014 [F601] Dictionary key literal `'viewer'` repeated"
+          ],
+          "severity_counts": {
+            "critical": 0,
+            "high": 1,
+            "medium": 0,
+            "low": 1,
+            "info": 0
+          },
+          "quality_gate": {
+            "passed": true,
+            "evaluated_gates": [],
+            "violations": []
+          }
+        },
+        "applied_rules_count": 0,
+        "applied_learnings_count": 0,
+        "applied_learnings": [],
+        "quality_gate": {
+          "passed": true,
+          "evaluated_gates": [],
+          "violations": []
+        },
+        "cache_hit": false
+      },
+      "expected_summary": [
+        {
+          "category": "logic_error",
+          "severity": "high",
+          "file_path": "app/config_map.py",
+          "line_range": [
+            4,
+            4
+          ],
+          "description": "Duplicate dict key 'viewer' silently overwrites prior entry",
+          "rule_hints": [
+            "PY-DUPLICATE-DICT-KEY",
+            "RUFF-F601"
+          ],
+          "cwe_id": null,
+          "fixable_expected": false
+        }
+      ],
+      "actual_findings": [
+        {
+          "code": "FIND-001",
+          "engine": "bug_analyst",
+          "category": "logic_error",
+          "title": "Duplicate dictionary key 'viewer'",
+          "severity": "high",
+          "confidence": 0.98,
+          "file_path": "app/config_map.py",
+          "start_line": 4,
+          "end_line": 4,
+          "cwe_id": null,
+          "rule_ids": [
+            "PY-DUPLICATE-DICT-KEY"
+          ],
+          "verification_status": "evidence_supported"
+        },
+        {
+          "code": "FIND-002",
+          "engine": "code_quality_analyst",
+          "category": "code_quality",
+          "title": "[F601] Dictionary key literal `'viewer'` repeated",
+          "severity": "low",
+          "confidence": 0.92,
+          "file_path": "app/config_map.py",
+          "start_line": 4,
+          "end_line": 4,
+          "cwe_id": null,
+          "rule_ids": [
+            "RUFF-F601"
+          ],
+          "verification_status": "evidence_supported"
+        }
+      ],
+      "false_positives": [
+        {
+          "case_id": "TC-007",
+          "code": "FIND-002",
+          "engine": "code_quality_analyst",
+          "category": "code_quality",
+          "title": "[F601] Dictionary key literal `'viewer'` repeated",
+          "severity": "low",
+          "confidence": 0.92,
+          "file_path": "app/config_map.py",
+          "start_line": 4,
+          "end_line": 4,
+          "cwe_id": null,
+          "rule_ids": [
+            "RUFF-F601"
+          ],
+          "verification_status": "evidence_supported"
+        }
+      ],
+      "false_negatives": [],
+      "fix_evaluations": [],
+      "ai_detection_output": {}
+    },
+    {
+      "case_id": "TC-008",
+      "suite": "logic",
+      "language": "python",
+      "provenance_origin": "human_written",
+      "expected_ai_origin": null,
+      "expected_count": 1,
+      "actual_count": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "severity_matches": 0,
+      "severity_total": 0,
+      "detection_status": "FAIL",
+      "latency_ms": 1178,
+      "quality_score": 100.0,
+      "token_usage": {
+        "mode": "deterministic_fallback",
+        "budget_tokens": 40000,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "calls": 0,
+        "models_used": [],
+        "agents_executed": [
+          "coordinator",
+          "bug_analyst",
+          "security_analyst",
+          "performance_analyst",
+          "code_quality_analyst",
+          "verification_agent",
+          "test_analyst",
+          "report_agent"
+        ],
+        "rejected_ungrounded_count": 0,
+        "quality_metrics": {
+          "functions_analyzed": 2.0,
+          "avg_complexity": 2.5,
+          "max_complexity": 4.0
+        },
+        "architecture_impact": {
+          "modules_count": 1,
+          "edges_count": 0,
+          "circular_dependencies": [],
+          "high_fan_in_modules": [],
+          "summary": "Single-module or empty dependency graph."
+        },
+        "test_gaps": [
+          {
+            "file_path": "app/boundaries.py",
+            "function_name": "binary_search_contains",
+            "start_line": 1,
+            "end_line": 11,
+            "reason": "Project snapshot includes no test files covering this function.",
+            "priority": "medium"
+          },
+          {
+            "file_path": "app/boundaries.py",
+            "function_name": "is_eligible_discount",
+            "start_line": 13,
+            "end_line": 14,
+            "reason": "Project snapshot includes no test files covering this function.",
+            "priority": "medium"
+          }
+        ],
+        "report_summary": {
+          "executive_summary": "Quality Score 100.0/100 across 1 Python module(s). Detected 0 verified finding(s): 0 critical, 0 high, 0 medium, 0 low, 0 info. Identified 2 untested function gap(s).",
+          "priority_actions": [],
+          "severity_counts": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0,
+            "info": 0
+          },
+          "quality_gate": {
+            "passed": true,
+            "evaluated_gates": [],
+            "violations": []
+          }
+        },
+        "applied_rules_count": 0,
+        "applied_learnings_count": 0,
+        "applied_learnings": [],
+        "quality_gate": {
+          "passed": true,
+          "evaluated_gates": [],
+          "violations": []
+        },
+        "cache_hit": false
+      },
+      "expected_summary": [
+        {
+          "category": "logic_error",
+          "severity": "medium",
+          "file_path": "app/boundaries.py",
+          "line_range": [
+            3,
+            3
+          ],
+          "description": "Off-by-one loop condition 'low < high' skips final single element",
+          "rule_hints": [],
+          "cwe_id": null,
+          "fixable_expected": false
+        }
+      ],
+      "actual_findings": [],
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "case_id": "TC-008",
+          "file_path": "app/boundaries.py",
+          "line_range": [
+            3,
+            3
+          ],
+          "category": "logic_error",
+          "severity": "medium",
+          "description": "Off-by-one loop condition 'low < high' skips final single element"
+        }
+      ],
+      "fix_evaluations": [],
+      "ai_detection_output": {}
+    },
+    {
+      "case_id": "TC-009",
+      "suite": "logic",
+      "language": "python",
+      "provenance_origin": "human_written",
+      "expected_ai_origin": null,
+      "expected_count": 1,
+      "actual_count": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "severity_matches": 1,
+      "severity_total": 1,
+      "detection_status": "PASS",
+      "latency_ms": 1231,
+      "quality_score": 95.5,
+      "token_usage": {
+        "mode": "deterministic_fallback",
+        "budget_tokens": 40000,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "calls": 0,
+        "models_used": [],
+        "agents_executed": [
+          "coordinator",
+          "bug_analyst",
+          "security_analyst",
+          "performance_analyst",
+          "code_quality_analyst",
+          "verification_agent",
+          "test_analyst",
+          "report_agent"
+        ],
+        "rejected_ungrounded_count": 0,
+        "quality_metrics": {
+          "functions_analyzed": 1.0,
+          "avg_complexity": 2.0,
+          "max_complexity": 2.0
+        },
+        "architecture_impact": {
+          "modules_count": 1,
+          "edges_count": 0,
+          "circular_dependencies": [],
+          "high_fan_in_modules": [],
+          "summary": "Single-module or empty dependency graph."
+        },
+        "test_gaps": [
+          {
+            "file_path": "app/closures.py",
+            "function_name": "build_multipliers",
+            "start_line": 1,
+            "end_line": 5,
+            "reason": "Function resides in a module with active findings and has no detected test calls.",
+            "priority": "high"
+          }
+        ],
+        "report_summary": {
+          "executive_summary": "Quality Score 95.5/100 across 1 Python module(s). Detected 1 verified finding(s): 0 critical, 0 high, 1 medium, 0 low, 0 info. Identified 1 untested function gap(s).",
+          "priority_actions": [
+            "FIND-001 (MEDIUM) app/closures.py:4 \u2014 [B023] Function definition does not bind loop variable `i`"
+          ],
+          "severity_counts": {
+            "critical": 0,
+            "high": 0,
+            "medium": 1,
+            "low": 0,
+            "info": 0
+          },
+          "quality_gate": {
+            "passed": true,
+            "evaluated_gates": [],
+            "violations": []
+          }
+        },
+        "applied_rules_count": 0,
+        "applied_learnings_count": 0,
+        "applied_learnings": [],
+        "quality_gate": {
+          "passed": true,
+          "evaluated_gates": [],
+          "violations": []
+        },
+        "cache_hit": false
+      },
+      "expected_summary": [
+        {
+          "category": "bug_risk",
+          "severity": "medium",
+          "file_path": "app/closures.py",
+          "line_range": [
+            4,
+            4
+          ],
+          "description": "Lambda inside loop captures loop variable 'i' by reference",
+          "rule_hints": [
+            "RUFF-B023"
+          ],
+          "cwe_id": null,
+          "fixable_expected": false
+        }
+      ],
+      "actual_findings": [
+        {
+          "code": "FIND-001",
+          "engine": "bug_analyst",
+          "category": "bug_risk",
+          "title": "[B023] Function definition does not bind loop variable `i`",
+          "severity": "medium",
+          "confidence": 0.9,
+          "file_path": "app/closures.py",
+          "start_line": 4,
+          "end_line": 4,
+          "cwe_id": null,
+          "rule_ids": [
+            "RUFF-B023"
+          ],
+          "verification_status": "evidence_supported"
+        }
+      ],
+      "false_positives": [],
+      "false_negatives": [],
+      "fix_evaluations": [],
+      "ai_detection_output": {}
+    },
+    {
+      "case_id": "TC-010",
+      "suite": "logic",
+      "language": "python",
+      "provenance_origin": "human_written",
+      "expected_ai_origin": null,
+      "expected_count": 0,
+      "actual_count": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "severity_matches": 0,
+      "severity_total": 0,
+      "detection_status": "TN_PASS",
+      "latency_ms": 1206,
+      "quality_score": 100.0,
+      "token_usage": {
+        "mode": "deterministic_fallback",
+        "budget_tokens": 40000,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "calls": 0,
+        "models_used": [],
+        "agents_executed": [
+          "coordinator",
+          "bug_analyst",
+          "security_analyst",
+          "performance_analyst",
+          "code_quality_analyst",
+          "verification_agent",
+          "test_analyst",
+          "report_agent"
+        ],
+        "rejected_ungrounded_count": 0,
+        "quality_metrics": {
+          "functions_analyzed": 2.0,
+          "avg_complexity": 2.5,
+          "max_complexity": 4.0
+        },
+        "architecture_impact": {
+          "modules_count": 1,
+          "edges_count": 0,
+          "circular_dependencies": [],
+          "high_fan_in_modules": [],
+          "summary": "Single-module or empty dependency graph."
+        },
+        "test_gaps": [
+          {
+            "file_path": "app/clean_logic.py",
+            "function_name": "binary_search_contains",
+            "start_line": 3,
+            "end_line": 14,
+            "reason": "Project snapshot includes no test files covering this function.",
+            "priority": "medium"
+          },
+          {
+            "file_path": "app/clean_logic.py",
+            "function_name": "build_multipliers",
+            "start_line": 16,
+            "end_line": 18,
+            "reason": "Project snapshot includes no test files covering this function.",
+            "priority": "medium"
+          }
+        ],
+        "report_summary": {
+          "executive_summary": "Quality Score 100.0/100 across 1 Python module(s). Detected 0 verified finding(s): 0 critical, 0 high, 0 medium, 0 low, 0 info. Identified 2 untested function gap(s).",
+          "priority_actions": [],
+          "severity_counts": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0,
+            "info": 0
+          },
+          "quality_gate": {
+            "passed": true,
+            "evaluated_gates": [],
+            "violations": []
+          }
+        },
+        "applied_rules_count": 0,
+        "applied_learnings_count": 0,
+        "applied_learnings": [],
+        "quality_gate": {
+          "passed": true,
+          "evaluated_gates": [],
+          "violations": []
+        },
+        "cache_hit": false
+      },
+      "expected_summary": [],
+      "actual_findings": [],
+      "false_positives": [],
+      "false_negatives": [],
+      "fix_evaluations": [],
+      "ai_detection_output": {}
+    },
+    {
+      "case_id": "TC-011",
+      "suite": "security",
+      "language": "python",
+      "provenance_origin": "human_written",
+      "expected_ai_origin": null,
+      "expected_count": 1,
+      "actual_count": 3,
+      "tp": 1,
+      "fp": 2,
+      "fn": 0,
+      "severity_matches": 1,
+      "severity_total": 1,
+      "detection_status": "PARTIAL",
+      "latency_ms": 1235,
+      "quality_score": 88.2,
+      "token_usage": {
+        "mode": "deterministic_fallback",
+        "budget_tokens": 40000,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "calls": 0,
+        "models_used": [],
+        "agents_executed": [
+          "coordinator",
+          "bug_analyst",
+          "security_analyst",
+          "performance_analyst",
+          "code_quality_analyst",
+          "verification_agent",
+          "test_analyst",
+          "report_agent"
+        ],
+        "rejected_ungrounded_count": 0,
+        "quality_metrics": {
+          "functions_analyzed": 1.0,
+          "avg_complexity": 1.0,
+          "max_complexity": 1.0
+        },
+        "architecture_impact": {
+          "modules_count": 1,
+          "edges_count": 0,
+          "circular_dependencies": [],
+          "high_fan_in_modules": [],
+          "summary": "Single-module or empty dependency graph."
+        },
+        "test_gaps": [
+          {
+            "file_path": "app/runner.py",
+            "function_name": "echo_message",
+            "start_line": 3,
+            "end_line": 5,
+            "reason": "Function resides in a module with active findings and has no detected test calls.",
+            "priority": "high"
+          }
+        ],
+        "report_summary": {
+          "executive_summary": "Quality Score 88.2/100 across 1 Python module(s). Detected 3 verified finding(s): 0 critical, 1 high, 0 medium, 1 low, 1 info. Identified 1 untested function gap(s).",
+          "priority_actions": [
+            "FIND-001 (HIGH) app/runner.py:4 \u2014 [B602] subprocess call with shell=True identified, security issue.",
+            "FIND-002 (LOW) app/runner.py:1 \u2014 [B404] Consider possible security implications associated with the subprocess module.",
+            "FIND-003 (INFO) app/runner.py:4 \u2014 [E501] Line too long (96 > 88)"
+          ],
+          "severity_counts": {
+            "critical": 0,
+            "high": 1,
+            "medium": 0,
+            "low": 1,
+            "info": 1
+          },
+          "quality_gate": {
+            "passed": true,
+            "evaluated_gates": [],
+            "violations": []
+          }
+        },
+        "applied_rules_count": 0,
+        "applied_learnings_count": 0,
+        "applied_learnings": [],
+        "quality_gate": {
+          "passed": true,
+          "evaluated_gates": [],
+          "violations": []
+        },
+        "cache_hit": false
+      },
+      "expected_summary": [
+        {
+          "category": "security",
+          "severity": "high",
+          "file_path": "app/runner.py",
+          "line_range": [
+            4,
+            4
+          ],
+          "description": "subprocess.run invoked with shell=True enables command injection",
+          "rule_hints": [
+            "BANDIT-B602",
+            "RUFF-S602"
+          ],
+          "cwe_id": "CWE-78",
+          "fixable_expected": true
+        }
+      ],
+      "actual_findings": [
+        {
+          "code": "FIND-001",
+          "engine": "security_analyst",
+          "category": "security",
+          "title": "[B602] subprocess call with shell=True identified, security issue.",
+          "severity": "high",
+          "confidence": 0.9,
+          "file_path": "app/runner.py",
+          "start_line": 4,
+          "end_line": 4,
+          "cwe_id": "CWE-78",
+          "rule_ids": [
+            "RUFF-S602",
+            "BANDIT-B602"
+          ],
+          "verification_status": "evidence_supported"
+        },
+        {
+          "code": "FIND-002",
+          "engine": "security_analyst",
+          "category": "security",
+          "title": "[B404] Consider possible security implications associated with the subprocess module.",
+          "severity": "low",
+          "confidence": 0.9,
+          "file_path": "app/runner.py",
+          "start_line": 1,
+          "end_line": 1,
+          "cwe_id": "CWE-78",
+          "rule_ids": [
+            "BANDIT-B404"
+          ],
+          "verification_status": "evidence_supported"
+        },
+        {
+          "code": "FIND-003",
+          "engine": "code_quality_analyst",
+          "category": "style_or_lint",
+          "title": "[E501] Line too long (96 > 88)",
+          "severity": "info",
+          "confidence": 0.9,
+          "file_path": "app/runner.py",
+          "start_line": 4,
+          "end_line": 4,
+          "cwe_id": null,
+          "rule_ids": [
+            "RUFF-E501"
+          ],
+          "verification_status": "evidence_supported"
+        }
+      ],
+      "false_positives": [
+        {
+          "case_id": "TC-011",
+          "code": "FIND-002",
+          "engine": "security_analyst",
+          "category": "security",
+          "title": "[B404] Consider possible security implications associated with the subprocess module.",
+          "severity": "low",
+          "confidence": 0.9,
+          "file_path": "app/runner.py",
+          "start_line": 1,
+          "end_line": 1,
+          "cwe_id": "CWE-78",
+          "rule_ids": [
+            "BANDIT-B404"
+          ],
+          "verification_status": "evidence_supported"
+        },
+        {
+          "case_id": "TC-011",
+          "code": "FIND-003",
+          "engine": "code_quality_analyst",
+          "category": "style_or_lint",
+          "title": "[E501] Line too long (96 > 88)",
+          "severity": "info",
+          "confidence": 0.9,
+          "file_path": "app/runner.py",
+          "start_line": 4,
+          "end_line": 4,
+          "cwe_id": null,
+          "rule_ids": [
+            "RUFF-E501"
+          ],
+          "verification_status": "evidence_supported"
+        }
+      ],
+      "false_negatives": [],
+      "fix_evaluations": [
+        {
+          "case_id": "TC-011",
+          "finding_code": "FIND-001",
+          "finding_title": "[B602] subprocess call with shell=True identified, security issue.",
+          "fix_generated": true,
+          "patch_applies_cleanly": true,
+          "sentinel_repro_failed_before": true,
+          "sentinel_verify_passed": true,
+          "functional_before_passed": true,
+          "functional_after_passed": false,
+          "functional_preserved": false,
+          "security_improved": false,
+          "introduced_new_findings": [
+            "RUFF-S603 (app/runner.py:4)",
+            "BANDIT-B603 (app/runner.py:4)"
+          ],
+          "notes": "after_test_failed: one, None,\n                                     int(not close_fds),\n                                     creationflags,\n                                     env"
+        }
+      ],
+      "ai_detection_output": {}
+    },
+    {
+      "case_id": "TC-012",
+      "suite": "security",
+      "language": "python",
+      "provenance_origin": "human_written",
+      "expected_ai_origin": null,
+      "expected_count": 1,
+      "actual_count": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "severity_matches": 0,
+      "severity_total": 1,
+      "detection_status": "PASS",
+      "latency_ms": 1282,
+      "quality_score": 90.0,
+      "token_usage": {
+        "mode": "deterministic_fallback",
+        "budget_tokens": 40000,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "calls": 0,
+        "models_used": [],
+        "agents_executed": [
+          "coordinator",
+          "bug_analyst",
+          "security_analyst",
+          "performance_analyst",
+          "code_quality_analyst",
+          "verification_agent",
+          "test_analyst",
+          "report_agent"
+        ],
+        "rejected_ungrounded_count": 0,
+        "quality_metrics": {
+          "functions_analyzed": 1.0,
+          "avg_complexity": 1.0,
+          "max_complexity": 1.0
+        },
+        "architecture_impact": {
+          "modules_count": 1,
+          "edges_count": 0,
+          "circular_dependencies": [],
+          "high_fan_in_modules": [],
+          "summary": "Single-module or empty dependency graph."
+        },
+        "test_gaps": [
+          {
+            "file_path": "app/expr.py",
+            "function_name": "parse_literal_map",
+            "start_line": 1,
+            "end_line": 2,
+            "reason": "Function resides in a module with active findings and has no detected test calls.",
+            "priority": "high"
+          }
+        ],
+        "report_summary": {
+          "executive_summary": "Quality Score 90.0/100 across 1 Python module(s). Detected 1 verified finding(s): 0 critical, 1 high, 0 medium, 0 low, 0 info. Identified 1 untested function gap(s).",
+          "priority_actions": [
+            "FIND-001 (HIGH) app/expr.py:2 \u2014 [S307] Use of possibly insecure function; consider using `ast.literal_eval`"
+          ],
+          "severity_counts": {
+            "critical": 0,
+            "high": 1,
+            "medium": 0,
+            "low": 0,
+            "info": 0
+          },
+          "quality_gate": {
+            "passed": true,
+            "evaluated_gates": [],
+            "violations": []
+          }
+        },
+        "applied_rules_count": 0,
+        "applied_learnings_count": 0,
+        "applied_learnings": [],
+        "quality_gate": {
+          "passed": true,
+          "evaluated_gates": [],
+          "violations": []
+        },
+        "cache_hit": false
+      },
+      "expected_summary": [
+        {
+          "category": "security",
+          "severity": "medium",
+          "file_path": "app/expr.py",
+          "line_range": [
+            2,
+            2
+          ],
+          "description": "Unsafe eval() allows arbitrary Python code execution",
+          "rule_hints": [
+            "BANDIT-B307",
+            "RUFF-S307"
+          ],
+          "cwe_id": "CWE-95",
+          "fixable_expected": true
+        }
+      ],
+      "actual_findings": [
+        {
+          "code": "FIND-001",
+          "engine": "security_analyst",
+          "category": "security",
+          "title": "[S307] Use of possibly insecure function; consider using `ast.literal_eval`",
+          "severity": "high",
+          "confidence": 0.9,
+          "file_path": "app/expr.py",
+          "start_line": 2,
+          "end_line": 2,
+          "cwe_id": "CWE-78",
+          "rule_ids": [
+            "RUFF-S307",
+            "BANDIT-B307"
+          ],
+          "verification_status": "evidence_supported"
+        }
+      ],
+      "false_positives": [],
+      "false_negatives": [],
+      "fix_evaluations": [
+        {
+          "case_id": "TC-012",
+          "finding_code": "FIND-001",
+          "finding_title": "[S307] Use of possibly insecure function; consider using `ast.literal_eval`",
+          "fix_generated": true,
+          "patch_applies_cleanly": true,
+          "sentinel_repro_failed_before": true,
+          "sentinel_verify_passed": true,
+          "functional_before_passed": false,
+          "functional_after_passed": true,
+          "functional_preserved": true,
+          "security_improved": true,
+          "introduced_new_findings": [],
+          "notes": "before_test_failed:  _____________\n\n    def test_literal_parsing_preserved_and_code_exec_blocked():\n        assert parse_literal_map(\"{'env': 'staging', 'count': 3}\") == {'env': 's"
+        }
+      ],
+      "ai_detection_output": {}
+    },
+    {
+      "case_id": "TC-013",
+      "suite": "security",
+      "language": "python",
+      "provenance_origin": "human_written",
+      "expected_ai_origin": null,
+      "expected_count": 2,
+      "actual_count": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "severity_matches": 2,
+      "severity_total": 2,
+      "detection_status": "PASS",
+      "latency_ms": 1312,
+      "quality_score": 64.0,
+      "token_usage": {
+        "mode": "deterministic_fallback",
+        "budget_tokens": 40000,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "calls": 0,
+        "models_used": [],
+        "agents_executed": [
+          "coordinator",
+          "bug_analyst",
+          "security_analyst",
+          "performance_analyst",
+          "code_quality_analyst",
+          "verification_agent",
+          "test_analyst",
+          "report_agent"
+        ],
+        "rejected_ungrounded_count": 0,
+        "quality_metrics": {
+          "functions_analyzed": 1.0,
+          "avg_complexity": 1.0,
+          "max_complexity": 1.0
+        },
+        "architecture_impact": {
+          "modules_count": 1,
+          "edges_count": 0,
+          "circular_dependencies": [],
+          "high_fan_in_modules": [],
+          "summary": "Single-module or empty dependency graph."
+        },
+        "test_gaps": [
+          {
+            "file_path": "app/creds.py",
+            "function_name": "get_keys",
+            "start_line": 4,
+            "end_line": 5,
+            "reason": "Function resides in a module with active findings and has no detected test calls.",
+            "priority": "high"
+          }
+        ],
+        "report_summary": {
+          "executive_summary": "Quality Score 64.0/100 across 1 Python module(s). Detected 2 verified finding(s): 2 critical, 0 high, 0 medium, 0 low, 0 info. Identified 1 untested function gap(s).",
+          "priority_actions": [
+            "FIND-001 (CRITICAL) app/creds.py:1 \u2014 Potential hardcoded credential (AWS Access Key ID)",
+            "FIND-002 (CRITICAL) app/creds.py:2 \u2014 Potential hardcoded credential (GitHub Personal Access Token)"
+          ],
+          "severity_counts": {
+            "critical": 2,
+            "high": 0,
+            "medium": 0,
+            "low": 0,
+            "info": 0
+          },
+          "quality_gate": {
+            "passed": true,
+            "evaluated_gates": [],
+            "violations": []
+          }
+        },
+        "applied_rules_count": 0,
+        "applied_learnings_count": 0,
+        "applied_learnings": [],
+        "quality_gate": {
+          "passed": true,
+          "evaluated_gates": [],
+          "violations": []
+        },
+        "cache_hit": false
+      },
+      "expected_summary": [
+        {
+          "category": "secret_exposure",
+          "severity": "critical",
+          "file_path": "app/creds.py",
+          "line_range": [
+            1,
+            1
+          ],
+          "description": "Hardcoded AWS Access Key ID",
+          "rule_hints": [
+            "SEC-HARDCODED-SECRET",
+            "BANDIT-B105",
+            "RUFF-S105"
+          ],
+          "cwe_id": "CWE-798",
+          "fixable_expected": true
+        },
+        {
+          "category": "secret_exposure",
+          "severity": "critical",
+          "file_path": "app/creds.py",
+          "line_range": [
+            2,
+            2
+          ],
+          "description": "Hardcoded GitHub Personal Access Token",
+          "rule_hints": [
+            "SEC-HARDCODED-SECRET",
+            "BANDIT-B105",
+            "RUFF-S105"
+          ],
+          "cwe_id": "CWE-798",
+          "fixable_expected": true
+        }
+      ],
+      "actual_findings": [
+        {
+          "code": "FIND-001",
+          "engine": "security_analyst",
+          "category": "secret_exposure",
+          "title": "Potential hardcoded credential (AWS Access Key ID)",
+          "severity": "critical",
+          "confidence": 0.98,
+          "file_path": "app/creds.py",
+          "start_line": 1,
+          "end_line": 1,
+          "cwe_id": "CWE-798",
+          "rule_ids": [
+            "SEC-HARDCODED-SECRET"
+          ],
+          "verification_status": "evidence_supported"
+        },
+        {
+          "code": "FIND-002",
+          "engine": "security_analyst",
+          "category": "secret_exposure",
+          "title": "Potential hardcoded credential (GitHub Personal Access Token)",
+          "severity": "critical",
+          "confidence": 0.98,
+          "file_path": "app/creds.py",
+          "start_line": 2,
+          "end_line": 2,
+          "cwe_id": "CWE-259",
+          "rule_ids": [
+            "RUFF-S105",
+            "BANDIT-B105",
+            "SEC-HARDCODED-SECRET"
+          ],
+          "verification_status": "evidence_supported"
+        }
+      ],
+      "false_positives": [],
+      "false_negatives": [],
+      "fix_evaluations": [
+        {
+          "case_id": "TC-013",
+          "finding_code": "FIND-001",
+          "finding_title": "Potential hardcoded credential (AWS Access Key ID)",
+          "fix_generated": true,
+          "patch_applies_cleanly": true,
+          "sentinel_repro_failed_before": true,
+          "sentinel_verify_passed": true,
+          "functional_before_passed": false,
+          "functional_after_passed": false,
+          "functional_preserved": false,
+          "security_improved": true,
+          "introduced_new_findings": [],
+          "notes": "before_test_failed: (monkeypatch):\n        monkeypatch.setenv('AWS_ACCESS_KEY_ID', 'env-aws')\n        monkeypatch.setenv('GITHUB_TOKEN', 'env-gh')\n        importlib.reload(creds)\n ; after_test_failed: _KEY_ID', 'env-aws')\n        monkeypatch.setenv('GITHUB_TOKEN', 'env-gh')\n        importlib.reload(creds)\n        k1, k2 = creds.get_keys()\n        assert k1 =="
+        },
+        {
+          "case_id": "TC-013",
+          "finding_code": "FIND-002",
+          "finding_title": "Potential hardcoded credential (GitHub Personal Access Token)",
+          "fix_generated": true,
+          "patch_applies_cleanly": true,
+          "sentinel_repro_failed_before": true,
+          "sentinel_verify_passed": true,
+          "functional_before_passed": false,
+          "functional_after_passed": false,
+          "functional_preserved": false,
+          "security_improved": true,
+          "introduced_new_findings": [],
+          "notes": "before_test_failed: (monkeypatch):\n        monkeypatch.setenv('AWS_ACCESS_KEY_ID', 'env-aws')\n        monkeypatch.setenv('GITHUB_TOKEN', 'env-gh')\n        importlib.reload(creds)\n ; after_test_failed: (monkeypatch):\n        monkeypatch.setenv('AWS_ACCESS_KEY_ID', 'env-aws')\n        monkeypatch.setenv('GITHUB_TOKEN', 'env-gh')\n        importlib.reload(creds)\n "
+        }
+      ],
+      "ai_detection_output": {}
+    },
+    {
+      "case_id": "TC-014",
+      "suite": "security",
+      "language": "python",
+      "provenance_origin": "human_written",
+      "expected_ai_origin": null,
+      "expected_count": 4,
+      "actual_count": 6,
+      "tp": 4,
+      "fp": 2,
+      "fn": 0,
+      "severity_matches": 2,
+      "severity_total": 4,
+      "detection_status": "PARTIAL",
+      "latency_ms": 1224,
+      "quality_score": 59.5,
+      "token_usage": {
+        "mode": "deterministic_fallback",
+        "budget_tokens": 40000,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "calls": 0,
+        "models_used": [],
+        "agents_executed": [
+          "coordinator",
+          "bug_analyst",
+          "security_analyst",
+          "performance_analyst",
+          "code_quality_analyst",
+          "verification_agent",
+          "test_analyst",
+          "report_agent"
+        ],
+        "rejected_ungrounded_count": 0,
+        "quality_metrics": {
+          "functions_analyzed": 4.0,
+          "avg_complexity": 1.0,
+          "max_complexity": 1.0
+        },
+        "architecture_impact": {
+          "modules_count": 1,
+          "edges_count": 0,
+          "circular_dependencies": [],
+          "high_fan_in_modules": [],
+          "summary": "Single-module or empty dependency graph."
+        },
+        "test_gaps": [
+          {
+            "file_path": "app/vuln_service.py",
+            "function_name": "find_user",
+            "start_line": 5,
+            "end_line": 7,
+            "reason": "Function resides in a module with active findings and has no detected test calls.",
+            "priority": "high"
+          },
+          {
+            "file_path": "app/vuln_service.py",
+            "function_name": "hash_token",
+            "start_line": 9,
+            "end_line": 10,
+            "reason": "Function resides in a module with active findings and has no detected test calls.",
+            "priority": "high"
+          },
+          {
+            "file_path": "app/vuln_service.py",
+            "function_name": "load_session",
+            "start_line": 12,
+            "end_line": 13,
+            "reason": "Function resides in a module with active findings and has no detected test calls.",
+            "priority": "high"
+          },
+          {
+            "file_path": "app/vuln_service.py",
+            "function_name": "parse_yaml_config",
+            "start_line": 15,
+            "end_line": 16,
+            "reason": "Function resides in a module with active findings and has no detected test calls.",
+            "priority": "high"
+          }
+        ],
+        "report_summary": {
+          "executive_summary": "Quality Score 59.5/100 across 1 Python module(s). Detected 6 verified finding(s): 0 critical, 3 high, 2 medium, 1 low, 0 info. Identified 4 untested function gap(s).",
+          "priority_actions": [
+            "FIND-001 (HIGH) app/vuln_service.py:6 \u2014 [S608] Possible SQL injection vector through string-based query construction",
+            "FIND-002 (HIGH) app/vuln_service.py:10 \u2014 [B324] Use of weak MD5 hash for security. Consider usedforsecurity=False",
+            "FIND-003 (HIGH) app/vuln_service.py:13 \u2014 [S301] `pickle` and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue",
+            "FIND-004 (MEDIUM) app/vuln_service.py:6 \u2014 [B608] Possible SQL injection vector through string-based query construction.",
+            "FIND-005 (MEDIUM) app/vuln_service.py:16 \u2014 [B506] Use of unsafe yaml load. Allows instantiation of arbitrary objects. Consider yaml.safe_load()."
+          ],
+          "severity_counts": {
+            "critical": 0,
+            "high": 3,
+            "medium": 2,
+            "low": 1,
+            "info": 0
+          },
+          "quality_gate": {
+            "passed": true,
+            "evaluated_gates": [],
+            "violations": []
+          }
+        },
+        "applied_rules_count": 0,
+        "applied_learnings_count": 0,
+        "applied_learnings": [],
+        "quality_gate": {
+          "passed": true,
+          "evaluated_gates": [],
+          "violations": []
+        },
+        "cache_hit": false
+      },
+      "expected_summary": [
+        {
+          "category": "security",
+          "severity": "medium",
+          "file_path": "app/vuln_service.py",
+          "line_range": [
+            6,
+            7
+          ],
+          "description": "String-formatted SQL query enables SQL injection (CWE-89)",
+          "rule_hints": [
+            "BANDIT-B608",
+            "RUFF-S608"
+          ],
+          "cwe_id": "CWE-89",
+          "fixable_expected": false
+        },
+        {
+          "category": "security",
+          "severity": "high",
+          "file_path": "app/vuln_service.py",
+          "line_range": [
+            10,
+            10
+          ],
+          "description": "Weak MD5 hash usage (CWE-327)",
+          "rule_hints": [
+            "BANDIT-B324",
+            "RUFF-S324"
+          ],
+          "cwe_id": "CWE-327",
+          "fixable_expected": false
+        },
+        {
+          "category": "security",
+          "severity": "medium",
+          "file_path": "app/vuln_service.py",
+          "line_range": [
+            13,
+            13
+          ],
+          "description": "Unsafe pickle.loads deserialization (CWE-502)",
+          "rule_hints": [
+            "BANDIT-B301",
+            "RUFF-S301"
+          ],
+          "cwe_id": "CWE-502",
+          "fixable_expected": false
+        },
+        {
+          "category": "security",
+          "severity": "medium",
+          "file_path": "app/vuln_service.py",
+          "line_range": [
+            16,
+            16
+          ],
+          "description": "Unsafe yaml.load with Loader=yaml.Loader (CWE-502)",
+          "rule_hints": [
+            "BANDIT-B506",
+            "RUFF-S506"
+          ],
+          "cwe_id": "CWE-502",
+          "fixable_expected": false
+        }
+      ],
+      "actual_findings": [
+        {
+          "code": "FIND-001",
+          "engine": "security_analyst",
+          "category": "security",
+          "title": "[S608] Possible SQL injection vector through string-based query construction",
+          "severity": "high",
+          "confidence": 0.85,
+          "file_path": "app/vuln_service.py",
+          "start_line": 6,
+          "end_line": 6,
+          "cwe_id": null,
+          "rule_ids": [
+            "RUFF-S608"
+          ],
+          "verification_status": "evidence_supported"
+        },
+        {
+          "code": "FIND-002",
+          "engine": "security_analyst",
+          "category": "security",
+          "title": "[B324] Use of weak MD5 hash for security. Consider usedforsecurity=False",
+          "severity": "high",
+          "confidence": 0.9,
+          "file_path": "app/vuln_service.py",
+          "start_line": 10,
+          "end_line": 10,
+          "cwe_id": "CWE-327",
+          "rule_ids": [
+            "RUFF-S324",
+            "BANDIT-B324"
+          ],
+          "verification_status": "evidence_supported"
+        },
+        {
+          "code": "FIND-003",
+          "engine": "security_analyst",
+          "category": "security",
+          "title": "[S301] `pickle` and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue",
+          "severity": "high",
+          "confidence": 0.9,
+          "file_path": "app/vuln_service.py",
+          "start_line": 13,
+          "end_line": 13,
+          "cwe_id": "CWE-502",
+          "rule_ids": [
+            "RUFF-S301",
+            "BANDIT-B301"
+          ],
+          "verification_status": "evidence_supported"
+        },
+        {
+          "code": "FIND-004",
+          "engine": "security_analyst",
+          "category": "security",
+          "title": "[B608] Possible SQL injection vector through string-based query construction.",
+          "severity": "medium",
+          "confidence": 0.5,
+          "file_path": "app/vuln_service.py",
+          "start_line": 6,
+          "end_line": 6,
+          "cwe_id": "CWE-89",
+          "rule_ids": [
+            "BANDIT-B608"
+          ],
+          "verification_status": "evidence_supported"
+        },
+        {
+          "code": "FIND-005",
+          "engine": "security_analyst",
+          "category": "security",
+          "title": "[B506] Use of unsafe yaml load. Allows instantiation of arbitrary objects. Consider yaml.safe_load().",
+          "severity": "medium",
+          "confidence": 0.9,
+          "file_path": "app/vuln_service.py",
+          "start_line": 16,
+          "end_line": 16,
+          "cwe_id": "CWE-20",
+          "rule_ids": [
+            "RUFF-S506",
+            "BANDIT-B506"
+          ],
+          "verification_status": "evidence_supported"
+        },
+        {
+          "code": "FIND-006",
+          "engine": "security_analyst",
+          "category": "security",
+          "title": "[B403] Consider possible security implications associated with pickle module.",
+          "severity": "low",
+          "confidence": 0.9,
+          "file_path": "app/vuln_service.py",
+          "start_line": 2,
+          "end_line": 2,
+          "cwe_id": "CWE-502",
+          "rule_ids": [
+            "BANDIT-B403"
+          ],
+          "verification_status": "evidence_supported"
+        }
+      ],
+      "false_positives": [
+        {
+          "case_id": "TC-014",
+          "code": "FIND-004",
+          "engine": "security_analyst",
+          "category": "security",
+          "title": "[B608] Possible SQL injection vector through string-based query construction.",
+          "severity": "medium",
+          "confidence": 0.5,
+          "file_path": "app/vuln_service.py",
+          "start_line": 6,
+          "end_line": 6,
+          "cwe_id": "CWE-89",
+          "rule_ids": [
+            "BANDIT-B608"
+          ],
+          "verification_status": "evidence_supported"
+        },
+        {
+          "case_id": "TC-014",
+          "code": "FIND-006",
+          "engine": "security_analyst",
+          "category": "security",
+          "title": "[B403] Consider possible security implications associated with pickle module.",
+          "severity": "low",
+          "confidence": 0.9,
+          "file_path": "app/vuln_service.py",
+          "start_line": 2,
+          "end_line": 2,
+          "cwe_id": "CWE-502",
+          "rule_ids": [
+            "BANDIT-B403"
+          ],
+          "verification_status": "evidence_supported"
+        }
+      ],
+      "false_negatives": [],
+      "fix_evaluations": [],
+      "ai_detection_output": {}
+    },
+    {
+      "case_id": "TC-015",
+      "suite": "security",
+      "language": "python",
+      "provenance_origin": "human_written",
+      "expected_ai_origin": null,
+      "expected_count": 2,
+      "actual_count": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "severity_matches": 0,
+      "severity_total": 0,
+      "detection_status": "FAIL",
+      "latency_ms": 1175,
+      "quality_score": 100.0,
+      "token_usage": {
+        "mode": "deterministic_fallback",
+        "budget_tokens": 40000,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "calls": 0,
+        "models_used": [],
+        "agents_executed": [
+          "coordinator",
+          "bug_analyst",
+          "security_analyst",
+          "performance_analyst",
+          "code_quality_analyst",
+          "verification_agent",
+          "test_analyst",
+          "report_agent"
+        ],
+        "rejected_ungrounded_count": 0,
+        "quality_metrics": {
+          "functions_analyzed": 2.0,
+          "avg_complexity": 1.0,
+          "max_complexity": 1.0
+        },
+        "architecture_impact": {
+          "modules_count": 1,
+          "edges_count": 0,
+          "circular_dependencies": [],
+          "high_fan_in_modules": [],
+          "summary": "Single-module or empty dependency graph."
+        },
+        "test_gaps": [
+          {
+            "file_path": "app/io_routes.py",
+            "function_name": "read_report_file",
+            "start_line": 4,
+            "end_line": 6,
+            "reason": "Project snapshot includes no test files covering this function.",
+            "priority": "medium"
+          },
+          {
+            "file_path": "app/io_routes.py",
+            "function_name": "fetch_remote_preview",
+            "start_line": 8,
+            "end_line": 10,
+            "reason": "Project snapshot includes no test files covering this function.",
+            "priority": "medium"
+          }
+        ],
+        "report_summary": {
+          "executive_summary": "Quality Score 100.0/100 across 1 Python module(s). Detected 0 verified finding(s): 0 critical, 0 high, 0 medium, 0 low, 0 info. Identified 2 untested function gap(s).",
+          "priority_actions": [],
+          "severity_counts": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0,
+            "info": 0
+          },
+          "quality_gate": {
+            "passed": true,
+            "evaluated_gates": [],
+            "violations": []
+          }
+        },
+        "applied_rules_count": 0,
+        "applied_learnings_count": 0,
+        "applied_learnings": [],
+        "quality_gate": {
+          "passed": true,
+          "evaluated_gates": [],
+          "violations": []
+        },
+        "cache_hit": false
+      },
+      "expected_summary": [
+        {
+          "category": "security",
+          "severity": "high",
+          "file_path": "app/io_routes.py",
+          "line_range": [
+            5,
+            6
+          ],
+          "description": "Unvalidated path concatenation allows directory traversal (CWE-22)",
+          "rule_hints": [],
+          "cwe_id": "CWE-22",
+          "fixable_expected": false
+        },
+        {
+          "category": "security",
+          "severity": "medium",
+          "file_path": "app/io_routes.py",
+          "line_range": [
+            9,
+            9
+          ],
+          "description": "Unvalidated outbound URL enables Server-Side Request Forgery (CWE-918)",
+          "rule_hints": [],
+          "cwe_id": "CWE-918",
+          "fixable_expected": false
+        }
+      ],
+      "actual_findings": [],
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "case_id": "TC-015",
+          "file_path": "app/io_routes.py",
+          "line_range": [
+            5,
+            6
+          ],
+          "category": "security",
+          "severity": "high",
+          "description": "Unvalidated path concatenation allows directory traversal (CWE-22)"
+        },
+        {
+          "case_id": "TC-015",
+          "file_path": "app/io_routes.py",
+          "line_range": [
+            9,
+            9
+          ],
+          "category": "security",
+          "severity": "medium",
+          "description": "Unvalidated outbound URL enables Server-Side Request Forgery (CWE-918)"
+        }
+      ],
+      "fix_evaluations": [],
+      "ai_detection_output": {}
+    },
+    {
+      "case_id": "TC-016",
+      "suite": "security",
+      "language": "python",
+      "provenance_origin": "human_written",
+      "expected_ai_origin": null,
+      "expected_count": 0,
+      "actual_count": 2,
+      "tp": 0,
+      "fp": 2,
+      "fn": 0,
+      "severity_matches": 0,
+      "severity_total": 0,
+      "detection_status": "TN_FAIL",
+      "latency_ms": 1223,
+      "quality_score": 89.7,
+      "token_usage": {
+        "mode": "deterministic_fallback",
+        "budget_tokens": 40000,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "calls": 0,
+        "models_used": [],
+        "agents_executed": [
+          "coordinator",
+          "bug_analyst",
+          "security_analyst",
+          "performance_analyst",
+          "code_quality_analyst",
+          "verification_agent",
+          "test_analyst",
+          "report_agent"
+        ],
+        "rejected_ungrounded_count": 0,
+        "quality_metrics": {
+          "functions_analyzed": 3.0,
+          "avg_complexity": 1.0,
+          "max_complexity": 1.0
+        },
+        "architecture_impact": {
+          "modules_count": 1,
+          "edges_count": 0,
+          "circular_dependencies": [],
+          "high_fan_in_modules": [],
+          "summary": "Single-module or empty dependency graph."
+        },
+        "test_gaps": [
+          {
+            "file_path": "app/secure_service.py",
+            "function_name": "find_user",
+            "start_line": 11,
+            "end_line": 13,
+            "reason": "Function resides in a module with active findings and has no detected test calls.",
+            "priority": "high"
+          },
+          {
+            "file_path": "app/secure_service.py",
+            "function_name": "hash_value",
+            "start_line": 15,
+            "end_line": 17,
+            "reason": "Function resides in a module with active findings and has no detected test calls.",
+            "priority": "high"
+          },
+          {
+            "file_path": "app/secure_service.py",
+            "function_name": "parse_yaml_safe",
+            "start_line": 19,
+            "end_line": 21,
+            "reason": "Function resides in a module with active findings and has no detected test calls.",
+            "priority": "high"
+          }
+        ],
+        "report_summary": {
+          "executive_summary": "Quality Score 89.7/100 across 1 Python module(s). Detected 2 verified finding(s): 0 critical, 1 high, 0 medium, 0 low, 1 info. Identified 3 untested function gap(s).",
+          "priority_actions": [
+            "FIND-001 (HIGH) app/secure_service.py:9 \u2014 [S105] Possible hardcoded password assigned to: \"EXAMPLE_TOKEN\"",
+            "FIND-002 (INFO) app/secure_service.py:13 \u2014 [E501] Line too long (90 > 88)"
+          ],
+          "severity_counts": {
+            "critical": 0,
+            "high": 1,
+            "medium": 0,
+            "low": 0,
+            "info": 1
+          },
+          "quality_gate": {
+            "passed": true,
+            "evaluated_gates": [],
+            "violations": []
+          }
+        },
+        "applied_rules_count": 0,
+        "applied_learnings_count": 0,
+        "applied_learnings": [],
+        "quality_gate": {
+          "passed": true,
+          "evaluated_gates": [],
+          "violations": []
+        },
+        "cache_hit": false
+      },
+      "expected_summary": [],
+      "actual_findings": [
+        {
+          "code": "FIND-001",
+          "engine": "security_analyst",
+          "category": "security",
+          "title": "[S105] Possible hardcoded password assigned to: \"EXAMPLE_TOKEN\"",
+          "severity": "high",
+          "confidence": 0.85,
+          "file_path": "app/secure_service.py",
+          "start_line": 9,
+          "end_line": 9,
+          "cwe_id": "CWE-259",
+          "rule_ids": [
+            "RUFF-S105",
+            "BANDIT-B105"
+          ],
+          "verification_status": "evidence_supported"
+        },
+        {
+          "code": "FIND-002",
+          "engine": "code_quality_analyst",
+          "category": "style_or_lint",
+          "title": "[E501] Line too long (90 > 88)",
+          "severity": "info",
+          "confidence": 0.9,
+          "file_path": "app/secure_service.py",
+          "start_line": 13,
+          "end_line": 13,
+          "cwe_id": null,
+          "rule_ids": [
+            "RUFF-E501"
+          ],
+          "verification_status": "evidence_supported"
+        }
+      ],
+      "false_positives": [
+        {
+          "case_id": "TC-016",
+          "code": "FIND-001",
+          "engine": "security_analyst",
+          "category": "security",
+          "title": "[S105] Possible hardcoded password assigned to: \"EXAMPLE_TOKEN\"",
+          "severity": "high",
+          "confidence": 0.85,
+          "file_path": "app/secure_service.py",
+          "start_line": 9,
+          "end_line": 9,
+          "cwe_id": "CWE-259",
+          "rule_ids": [
+            "RUFF-S105",
+            "BANDIT-B105"
+          ],
+          "verification_status": "evidence_supported"
+        },
+        {
+          "case_id": "TC-016",
+          "code": "FIND-002",
+          "engine": "code_quality_analyst",
+          "category": "style_or_lint",
+          "title": "[E501] Line too long (90 > 88)",
+          "severity": "info",
+          "confidence": 0.9,
+          "file_path": "app/secure_service.py",
+          "start_line": 13,
+          "end_line": 13,
+          "cwe_id": null,
+          "rule_ids": [
+            "RUFF-E501"
+          ],
+          "verification_status": "evidence_supported"
+        }
+      ],
+      "false_negatives": [],
+      "fix_evaluations": [],
+      "ai_detection_output": {}
+    },
+    {
+      "case_id": "TC-017",
+      "suite": "quality",
+      "language": "python",
+      "provenance_origin": "human_written",
+      "expected_ai_origin": null,
+      "expected_count": 1,
+      "actual_count": 2,
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "severity_matches": 1,
+      "severity_total": 1,
+      "detection_status": "PARTIAL",
+      "latency_ms": 1220,
+      "quality_score": 95.2,
+      "token_usage": {
+        "mode": "deterministic_fallback",
+        "budget_tokens": 40000,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "calls": 0,
+        "models_used": [],
+        "agents_executed": [
+          "coordinator",
+          "bug_analyst",
+          "security_analyst",
+          "performance_analyst",
+          "code_quality_analyst",
+          "verification_agent",
+          "test_analyst",
+          "report_agent"
+        ],
+        "rejected_ungrounded_count": 0,
+        "quality_metrics": {
+          "functions_analyzed": 1.0,
+          "avg_complexity": 18.0,
+          "max_complexity": 18.0
+        },
+        "architecture_impact": {
+          "modules_count": 1,
+          "edges_count": 0,
+          "circular_dependencies": [],
+          "high_fan_in_modules": [],
+          "summary": "Single-module or empty dependency graph."
+        },
+        "test_gaps": [
+          {
+            "file_path": "app/workflow.py",
+            "function_name": "evaluate_tier",
+            "start_line": 1,
+            "end_line": 21,
+            "reason": "Function resides in a module with active findings and has no detected test calls.",
+            "priority": "high"
+          }
+        ],
+        "report_summary": {
+          "executive_summary": "Quality Score 95.2/100 across 1 Python module(s). Detected 2 verified finding(s): 0 critical, 0 high, 1 medium, 0 low, 1 info. Identified 1 untested function gap(s).",
+          "priority_actions": [
+            "FIND-001 (MEDIUM) app/workflow.py:1 \u2014 High cyclomatic complexity (18) in 'evaluate_tier'",
+            "FIND-002 (INFO) app/workflow.py:1 \u2014 [E501] Line too long (89 > 88)"
+          ],
+          "severity_counts": {
+            "critical": 0,
+            "high": 0,
+            "medium": 1,
+            "low": 0,
+            "info": 1
+          },
+          "quality_gate": {
+            "passed": true,
+            "evaluated_gates": [],
+            "violations": []
+          }
+        },
+        "applied_rules_count": 0,
+        "applied_learnings_count": 0,
+        "applied_learnings": [],
+        "quality_gate": {
+          "passed": true,
+          "evaluated_gates": [],
+          "violations": []
+        },
+        "cache_hit": false
+      },
+      "expected_summary": [
+        {
+          "category": "code_quality",
+          "severity": "medium",
+          "file_path": "app/workflow.py",
+          "line_range": [
+            1,
+            1
+          ],
+          "description": "High cyclomatic complexity (>= 15) in evaluate_tier",
+          "rule_hints": [
+            "QUAL-HIGH-COMPLEXITY"
+          ],
+          "cwe_id": null,
+          "fixable_expected": false
+        }
+      ],
+      "actual_findings": [
+        {
+          "code": "FIND-001",
+          "engine": "code_quality_analyst",
+          "category": "code_quality",
+          "title": "High cyclomatic complexity (18) in 'evaluate_tier'",
+          "severity": "medium",
+          "confidence": 0.92,
+          "file_path": "app/workflow.py",
+          "start_line": 1,
+          "end_line": 21,
+          "cwe_id": null,
+          "rule_ids": [
+            "QUAL-HIGH-COMPLEXITY"
+          ],
+          "verification_status": "evidence_supported"
+        },
+        {
+          "code": "FIND-002",
+          "engine": "code_quality_analyst",
+          "category": "style_or_lint",
+          "title": "[E501] Line too long (89 > 88)",
+          "severity": "info",
+          "confidence": 0.9,
+          "file_path": "app/workflow.py",
+          "start_line": 1,
+          "end_line": 1,
+          "cwe_id": null,
+          "rule_ids": [
+            "RUFF-E501"
+          ],
+          "verification_status": "evidence_supported"
+        }
+      ],
+      "false_positives": [
+        {
+          "case_id": "TC-017",
+          "code": "FIND-002",
+          "engine": "code_quality_analyst",
+          "category": "style_or_lint",
+          "title": "[E501] Line too long (89 > 88)",
+          "severity": "info",
+          "confidence": 0.9,
+          "file_path": "app/workflow.py",
+          "start_line": 1,
+          "end_line": 1,
+          "cwe_id": null,
+          "rule_ids": [
+            "RUFF-E501"
+          ],
+          "verification_status": "evidence_supported"
+        }
+      ],
+      "false_negatives": [],
+      "fix_evaluations": [],
+      "ai_detection_output": {}
+    },
+    {
+      "case_id": "TC-018",
+      "suite": "quality",
+      "language": "python",
+      "provenance_origin": "human_written",
+      "expected_ai_origin": null,
+      "expected_count": 2,
+      "actual_count": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "severity_matches": 2,
+      "severity_total": 2,
+      "detection_status": "PASS",
+      "latency_ms": 1252,
+      "quality_score": 94.0,
+      "token_usage": {
+        "mode": "deterministic_fallback",
+        "budget_tokens": 40000,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "calls": 0,
+        "models_used": [],
+        "agents_executed": [
+          "coordinator",
+          "bug_analyst",
+          "security_analyst",
+          "performance_analyst",
+          "code_quality_analyst",
+          "verification_agent",
+          "test_analyst",
+          "report_agent"
+        ],
+        "rejected_ungrounded_count": 0,
+        "quality_metrics": {
+          "functions_analyzed": 1.0,
+          "avg_complexity": 1.0,
+          "max_complexity": 1.0
+        },
+        "architecture_impact": {
+          "modules_count": 1,
+          "edges_count": 0,
+          "circular_dependencies": [],
+          "high_fan_in_modules": [],
+          "summary": "Single-module or empty dependency graph."
+        },
+        "test_gaps": [
+          {
+            "file_path": "app/cleanup.py",
+            "function_name": "format_label",
+            "start_line": 3,
+            "end_line": 5,
+            "reason": "Function resides in a module with active findings and has no detected test calls.",
+            "priority": "high"
+          }
+        ],
+        "report_summary": {
+          "executive_summary": "Quality Score 94.0/100 across 1 Python module(s). Detected 2 verified finding(s): 0 critical, 0 high, 1 medium, 1 low, 0 info. Identified 1 untested function gap(s).",
+          "priority_actions": [
+            "FIND-001 (MEDIUM) app/cleanup.py:4 \u2014 [F841] Local variable `unused_cache` is assigned to but never used",
+            "FIND-002 (LOW) app/cleanup.py:1 \u2014 [F401] `json` imported but unused"
+          ],
+          "severity_counts": {
+            "critical": 0,
+            "high": 0,
+            "medium": 1,
+            "low": 1,
+            "info": 0
+          },
+          "quality_gate": {
+            "passed": true,
+            "evaluated_gates": [],
+            "violations": []
+          }
+        },
+        "applied_rules_count": 0,
+        "applied_learnings_count": 0,
+        "applied_learnings": [],
+        "quality_gate": {
+          "passed": true,
+          "evaluated_gates": [],
+          "violations": []
+        },
+        "cache_hit": false
+      },
+      "expected_summary": [
+        {
+          "category": "code_quality",
+          "severity": "low",
+          "file_path": "app/cleanup.py",
+          "line_range": [
+            1,
+            1
+          ],
+          "description": "Unused import 'json'",
+          "rule_hints": [
+            "RUFF-F401"
+          ],
+          "cwe_id": null,
+          "fixable_expected": false
+        },
+        {
+          "category": "bug_risk",
+          "severity": "medium",
+          "file_path": "app/cleanup.py",
+          "line_range": [
+            4,
+            4
+          ],
+          "description": "Unused local variable 'unused_cache'",
+          "rule_hints": [
+            "RUFF-F841"
+          ],
+          "cwe_id": null,
+          "fixable_expected": false
+        }
+      ],
+      "actual_findings": [
+        {
+          "code": "FIND-001",
+          "engine": "bug_analyst",
+          "category": "bug_risk",
+          "title": "[F841] Local variable `unused_cache` is assigned to but never used",
+          "severity": "medium",
+          "confidence": 0.9,
+          "file_path": "app/cleanup.py",
+          "start_line": 4,
+          "end_line": 4,
+          "cwe_id": null,
+          "rule_ids": [
+            "RUFF-F841"
+          ],
+          "verification_status": "evidence_supported"
+        },
+        {
+          "code": "FIND-002",
+          "engine": "code_quality_analyst",
+          "category": "code_quality",
+          "title": "[F401] `json` imported but unused",
+          "severity": "low",
+          "confidence": 0.92,
+          "file_path": "app/cleanup.py",
+          "start_line": 1,
+          "end_line": 1,
+          "cwe_id": null,
+          "rule_ids": [
+            "RUFF-F401"
+          ],
+          "verification_status": "evidence_supported"
+        }
+      ],
+      "false_positives": [],
+      "false_negatives": [],
+      "fix_evaluations": [],
+      "ai_detection_output": {}
+    },
+    {
+      "case_id": "TC-019",
+      "suite": "quality",
+      "language": "python",
+      "provenance_origin": "human_written",
+      "expected_ai_origin": null,
+      "expected_count": 1,
+      "actual_count": 3,
+      "tp": 1,
+      "fp": 2,
+      "fn": 0,
+      "severity_matches": 1,
+      "severity_total": 1,
+      "detection_status": "PARTIAL",
+      "latency_ms": 1188,
+      "quality_score": 92.5,
+      "token_usage": {
+        "mode": "deterministic_fallback",
+        "budget_tokens": 40000,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "calls": 0,
+        "models_used": [],
+        "agents_executed": [
+          "coordinator",
+          "bug_analyst",
+          "security_analyst",
+          "performance_analyst",
+          "code_quality_analyst",
+          "architecture_analyst",
+          "verification_agent",
+          "test_analyst",
+          "report_agent"
+        ],
+        "rejected_ungrounded_count": 0,
+        "quality_metrics": {
+          "functions_analyzed": 2.0,
+          "avg_complexity": 1.0,
+          "max_complexity": 1.0
+        },
+        "architecture_impact": {
+          "modules_count": 3,
+          "edges_count": 2,
+          "circular_dependencies": [
+            [
+              "pkg/alpha.py",
+              "pkg/beta.py",
+              "pkg/alpha.py"
+            ]
+          ],
+          "high_fan_in_modules": [],
+          "summary": "Analyzed 3 module(s) with 2 internal import edge(s) and 1 circular dependency cycle(s)."
+        },
+        "test_gaps": [
+          {
+            "file_path": "pkg/alpha.py",
+            "function_name": "get_alpha",
+            "start_line": 3,
+            "end_line": 4,
+            "reason": "Function resides in a module with active findings and has no detected test calls.",
+            "priority": "high"
+          },
+          {
+            "file_path": "pkg/beta.py",
+            "function_name": "get_beta",
+            "start_line": 3,
+            "end_line": 4,
+            "reason": "Project snapshot includes no test files covering this function.",
+            "priority": "medium"
+          }
+        ],
+        "report_summary": {
+          "executive_summary": "Quality Score 92.5/100 across 3 Python module(s). Detected 3 verified finding(s): 0 critical, 0 high, 1 medium, 2 low, 0 info. Identified 2 untested function gap(s).",
+          "priority_actions": [
+            "FIND-001 (MEDIUM) pkg/alpha.py:1 \u2014 Circular module dependency detected (2-node cycle)",
+            "FIND-002 (LOW) pkg/alpha.py:1 \u2014 [F401] `pkg.beta` imported but unused",
+            "FIND-003 (LOW) pkg/beta.py:1 \u2014 [F401] `pkg.alpha` imported but unused"
+          ],
+          "severity_counts": {
+            "critical": 0,
+            "high": 0,
+            "medium": 1,
+            "low": 2,
+            "info": 0
+          },
+          "quality_gate": {
+            "passed": true,
+            "evaluated_gates": [],
+            "violations": []
+          }
+        },
+        "applied_rules_count": 0,
+        "applied_learnings_count": 0,
+        "applied_learnings": [],
+        "quality_gate": {
+          "passed": true,
+          "evaluated_gates": [],
+          "violations": []
+        },
+        "cache_hit": false
+      },
+      "expected_summary": [
+        {
+          "category": "architecture",
+          "severity": "medium",
+          "file_path": "pkg/alpha.py",
+          "line_range": [
+            1,
+            1
+          ],
+          "description": "Circular import dependency between pkg/alpha.py and pkg/beta.py",
+          "rule_hints": [
+            "ARCH-CIRCULAR-IMPORT"
+          ],
+          "cwe_id": null,
+          "fixable_expected": false
+        }
+      ],
+      "actual_findings": [
+        {
+          "code": "FIND-001",
+          "engine": "architecture_analyst",
+          "category": "architecture",
+          "title": "Circular module dependency detected (2-node cycle)",
+          "severity": "medium",
+          "confidence": 0.95,
+          "file_path": "pkg/alpha.py",
+          "start_line": 1,
+          "end_line": 1,
+          "cwe_id": null,
+          "rule_ids": [
+            "ARCH-CIRCULAR-IMPORT"
+          ],
+          "verification_status": "evidence_supported"
+        },
+        {
+          "code": "FIND-002",
+          "engine": "code_quality_analyst",
+          "category": "code_quality",
+          "title": "[F401] `pkg.beta` imported but unused",
+          "severity": "low",
+          "confidence": 0.92,
+          "file_path": "pkg/alpha.py",
+          "start_line": 1,
+          "end_line": 1,
+          "cwe_id": null,
+          "rule_ids": [
+            "RUFF-F401"
+          ],
+          "verification_status": "evidence_supported"
+        },
+        {
+          "code": "FIND-003",
+          "engine": "code_quality_analyst",
+          "category": "code_quality",
+          "title": "[F401] `pkg.alpha` imported but unused",
+          "severity": "low",
+          "confidence": 0.92,
+          "file_path": "pkg/beta.py",
+          "start_line": 1,
+          "end_line": 1,
+          "cwe_id": null,
+          "rule_ids": [
+            "RUFF-F401"
+          ],
+          "verification_status": "evidence_supported"
+        }
+      ],
+      "false_positives": [
+        {
+          "case_id": "TC-019",
+          "code": "FIND-002",
+          "engine": "code_quality_analyst",
+          "category": "code_quality",
+          "title": "[F401] `pkg.beta` imported but unused",
+          "severity": "low",
+          "confidence": 0.92,
+          "file_path": "pkg/alpha.py",
+          "start_line": 1,
+          "end_line": 1,
+          "cwe_id": null,
+          "rule_ids": [
+            "RUFF-F401"
+          ],
+          "verification_status": "evidence_supported"
+        },
+        {
+          "case_id": "TC-019",
+          "code": "FIND-003",
+          "engine": "code_quality_analyst",
+          "category": "code_quality",
+          "title": "[F401] `pkg.alpha` imported but unused",
+          "severity": "low",
+          "confidence": 0.92,
+          "file_path": "pkg/beta.py",
+          "start_line": 1,
+          "end_line": 1,
+          "cwe_id": null,
+          "rule_ids": [
+            "RUFF-F401"
+          ],
+          "verification_status": "evidence_supported"
+        }
+      ],
+      "false_negatives": [],
+      "fix_evaluations": [],
+      "ai_detection_output": {}
+    },
+    {
+      "case_id": "TC-020",
+      "suite": "quality",
+      "language": "python",
+      "provenance_origin": "human_written",
+      "expected_ai_origin": null,
+      "expected_count": 0,
+      "actual_count": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "severity_matches": 0,
+      "severity_total": 0,
+      "detection_status": "TN_PASS",
+      "latency_ms": 1177,
+      "quality_score": 100.0,
+      "token_usage": {
+        "mode": "deterministic_fallback",
+        "budget_tokens": 40000,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "calls": 0,
+        "models_used": [],
+        "agents_executed": [
+          "coordinator",
+          "bug_analyst",
+          "security_analyst",
+          "performance_analyst",
+          "code_quality_analyst",
+          "verification_agent",
+          "test_analyst",
+          "report_agent"
+        ],
+        "rejected_ungrounded_count": 0,
+        "quality_metrics": {
+          "functions_analyzed": 1.0,
+          "avg_complexity": 2.0,
+          "max_complexity": 2.0
+        },
+        "architecture_impact": {
+          "modules_count": 1,
+          "edges_count": 0,
+          "circular_dependencies": [],
+          "high_fan_in_modules": [],
+          "summary": "Single-module or empty dependency graph."
+        },
+        "test_gaps": [
+          {
+            "file_path": "app/math_clean.py",
+            "function_name": "clamp",
+            "start_line": 3,
+            "end_line": 7,
+            "reason": "Project snapshot includes no test files covering this function.",
+            "priority": "medium"
+          }
+        ],
+        "report_summary": {
+          "executive_summary": "Quality Score 100.0/100 across 1 Python module(s). Detected 0 verified finding(s): 0 critical, 0 high, 0 medium, 0 low, 0 info. Identified 1 untested function gap(s).",
+          "priority_actions": [],
+          "severity_counts": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0,
+            "info": 0
+          },
+          "quality_gate": {
+            "passed": true,
+            "evaluated_gates": [],
+            "violations": []
+          }
+        },
+        "applied_rules_count": 0,
+        "applied_learnings_count": 0,
+        "applied_learnings": [],
+        "quality_gate": {
+          "passed": true,
+          "evaluated_gates": [],
+          "violations": []
+        },
+        "cache_hit": false
+      },
+      "expected_summary": [],
+      "actual_findings": [],
+      "false_positives": [],
+      "false_negatives": [],
+      "fix_evaluations": [],
+      "ai_detection_output": {}
+    },
+    {
+      "case_id": "TC-021",
+      "suite": "performance",
+      "language": "python",
+      "provenance_origin": "human_written",
+      "expected_ai_origin": null,
+      "expected_count": 3,
+      "actual_count": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "severity_matches": 3,
+      "severity_total": 3,
+      "detection_status": "PASS",
+      "latency_ms": 1188,
+      "quality_score": 89.5,
+      "token_usage": {
+        "mode": "deterministic_fallback",
+        "budget_tokens": 40000,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "calls": 0,
+        "models_used": [],
+        "agents_executed": [
+          "coordinator",
+          "bug_analyst",
+          "security_analyst",
+          "performance_analyst",
+          "code_quality_analyst",
+          "verification_agent",
+          "test_analyst",
+          "report_agent"
+        ],
+        "rejected_ungrounded_count": 0,
+        "quality_metrics": {
+          "functions_analyzed": 1.0,
+          "avg_complexity": 3.0,
+          "max_complexity": 3.0
+        },
+        "architecture_impact": {
+          "modules_count": 1,
+          "edges_count": 0,
+          "circular_dependencies": [],
+          "high_fan_in_modules": [],
+          "summary": "Single-module or empty dependency graph."
+        },
+        "test_gaps": [
+          {
+            "file_path": "app/async_worker.py",
+            "function_name": "sync_batch",
+            "start_line": 3,
+            "end_line": 10,
+            "reason": "Function resides in a module with active findings and has no detected test calls.",
+            "priority": "high"
+          }
+        ],
+        "report_summary": {
+          "executive_summary": "Quality Score 89.5/100 across 1 Python module(s). Detected 3 verified finding(s): 0 critical, 0 high, 2 medium, 1 low, 0 info. Identified 1 untested function gap(s).",
+          "priority_actions": [
+            "FIND-001 (MEDIUM) app/async_worker.py:4 \u2014 Blocking call 'time.sleep' inside async function",
+            "FIND-002 (MEDIUM) app/async_worker.py:7 \u2014 Potential N+1 query pattern ('db.query' inside loop)",
+            "FIND-003 (LOW) app/async_worker.py:8 \u2014 Nested loop indicates potential O(n^2) static complexity"
+          ],
+          "severity_counts": {
+            "critical": 0,
+            "high": 0,
+            "medium": 2,
+            "low": 1,
+            "info": 0
+          },
+          "quality_gate": {
+            "passed": true,
+            "evaluated_gates": [],
+            "violations": []
+          }
+        },
+        "applied_rules_count": 0,
+        "applied_learnings_count": 0,
+        "applied_learnings": [],
+        "quality_gate": {
+          "passed": true,
+          "evaluated_gates": [],
+          "violations": []
+        },
+        "cache_hit": false
+      },
+      "expected_summary": [
+        {
+          "category": "performance",
+          "severity": "medium",
+          "file_path": "app/async_worker.py",
+          "line_range": [
+            4,
+            4
+          ],
+          "description": "Blocking time.sleep() inside async function stalls event loop",
+          "rule_hints": [
+            "PERF-BLOCKING-ASYNC"
+          ],
+          "cwe_id": null,
+          "fixable_expected": true
+        },
+        {
+          "category": "performance",
+          "severity": "medium",
+          "file_path": "app/async_worker.py",
+          "line_range": [
+            7,
+            7
+          ],
+          "description": "Potential N+1 database query inside loop",
+          "rule_hints": [
+            "PERF-N-PLUS-ONE"
+          ],
+          "cwe_id": null,
+          "fixable_expected": false
+        },
+        {
+          "category": "performance",
+          "severity": "low",
+          "file_path": "app/async_worker.py",
+          "line_range": [
+            8,
+            9
+          ],
+          "description": "Nested loop indicates potential O(n^2) complexity",
+          "rule_hints": [
+            "PERF-NESTED-LOOP"
+          ],
+          "cwe_id": null,
+          "fixable_expected": false
+        }
+      ],
+      "actual_findings": [
+        {
+          "code": "FIND-001",
+          "engine": "performance_analyst",
+          "category": "performance",
+          "title": "Blocking call 'time.sleep' inside async function",
+          "severity": "medium",
+          "confidence": 0.88,
+          "file_path": "app/async_worker.py",
+          "start_line": 4,
+          "end_line": 4,
+          "cwe_id": null,
+          "rule_ids": [
+            "PERF-BLOCKING-ASYNC"
+          ],
+          "verification_status": "evidence_supported"
+        },
+        {
+          "code": "FIND-002",
+          "engine": "performance_analyst",
+          "category": "performance",
+          "title": "Potential N+1 query pattern ('db.query' inside loop)",
+          "severity": "medium",
+          "confidence": 0.76,
+          "file_path": "app/async_worker.py",
+          "start_line": 7,
+          "end_line": 7,
+          "cwe_id": null,
+          "rule_ids": [
+            "PERF-N-PLUS-ONE"
+          ],
+          "verification_status": "evidence_supported"
+        },
+        {
+          "code": "FIND-003",
+          "engine": "performance_analyst",
+          "category": "performance",
+          "title": "Nested loop indicates potential O(n^2) static complexity",
+          "severity": "low",
+          "confidence": 0.78,
+          "file_path": "app/async_worker.py",
+          "start_line": 8,
+          "end_line": 9,
+          "cwe_id": null,
+          "rule_ids": [
+            "PERF-NESTED-LOOP"
+          ],
+          "verification_status": "evidence_supported"
+        }
+      ],
+      "false_positives": [],
+      "false_negatives": [],
+      "fix_evaluations": [
+        {
+          "case_id": "TC-021",
+          "finding_code": "FIND-001",
+          "finding_title": "Blocking call 'time.sleep' inside async function",
+          "fix_generated": true,
+          "patch_applies_cleanly": true,
+          "sentinel_repro_failed_before": true,
+          "sentinel_verify_passed": true,
+          "functional_before_passed": true,
+          "functional_after_passed": true,
+          "functional_preserved": true,
+          "security_improved": false,
+          "introduced_new_findings": [
+            "RUFF-F401 (app/async_worker.py:2)"
+          ],
+          "notes": ""
+        }
+      ],
+      "ai_detection_output": {}
+    },
+    {
+      "case_id": "TC-022",
+      "suite": "performance",
+      "language": "python",
+      "provenance_origin": "human_written",
+      "expected_ai_origin": null,
+      "expected_count": 1,
+      "actual_count": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "severity_matches": 0,
+      "severity_total": 0,
+      "detection_status": "FAIL",
+      "latency_ms": 1228,
+      "quality_score": 100.0,
+      "token_usage": {
+        "mode": "deterministic_fallback",
+        "budget_tokens": 40000,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "calls": 0,
+        "models_used": [],
+        "agents_executed": [
+          "coordinator",
+          "bug_analyst",
+          "security_analyst",
+          "performance_analyst",
+          "code_quality_analyst",
+          "verification_agent",
+          "test_analyst",
+          "report_agent"
+        ],
+        "rejected_ungrounded_count": 0,
+        "quality_metrics": {
+          "functions_analyzed": 1.0,
+          "avg_complexity": 3.0,
+          "max_complexity": 3.0
+        },
+        "architecture_impact": {
+          "modules_count": 1,
+          "edges_count": 0,
+          "circular_dependencies": [],
+          "high_fan_in_modules": [],
+          "summary": "Single-module or empty dependency graph."
+        },
+        "test_gaps": [
+          {
+            "file_path": "app/slow_strings.py",
+            "function_name": "filter_and_join",
+            "start_line": 1,
+            "end_line": 6,
+            "reason": "Project snapshot includes no test files covering this function.",
+            "priority": "medium"
+          }
+        ],
+        "report_summary": {
+          "executive_summary": "Quality Score 100.0/100 across 1 Python module(s). Detected 0 verified finding(s): 0 critical, 0 high, 0 medium, 0 low, 0 info. Identified 1 untested function gap(s).",
+          "priority_actions": [],
+          "severity_counts": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0,
+            "info": 0
+          },
+          "quality_gate": {
+            "passed": true,
+            "evaluated_gates": [],
+            "violations": []
+          }
+        },
+        "applied_rules_count": 0,
+        "applied_learnings_count": 0,
+        "applied_learnings": [],
+        "quality_gate": {
+          "passed": true,
+          "evaluated_gates": [],
+          "violations": []
+        },
+        "cache_hit": false
+      },
+      "expected_summary": [
+        {
+          "category": "performance",
+          "severity": "low",
+          "file_path": "app/slow_strings.py",
+          "line_range": [
+            4,
+            5
+          ],
+          "description": "O(n) membership check on list and quadratic string concatenation in loop",
+          "rule_hints": [],
+          "cwe_id": null,
+          "fixable_expected": false
+        }
+      ],
+      "actual_findings": [],
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "case_id": "TC-022",
+          "file_path": "app/slow_strings.py",
+          "line_range": [
+            4,
+            5
+          ],
+          "category": "performance",
+          "severity": "low",
+          "description": "O(n) membership check on list and quadratic string concatenation in loop"
+        }
+      ],
+      "fix_evaluations": [],
+      "ai_detection_output": {}
+    },
+    {
+      "case_id": "TC-023",
+      "suite": "performance",
+      "language": "python",
+      "provenance_origin": "human_written",
+      "expected_ai_origin": null,
+      "expected_count": 0,
+      "actual_count": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "severity_matches": 0,
+      "severity_total": 0,
+      "detection_status": "TN_PASS",
+      "latency_ms": 1172,
+      "quality_score": 100.0,
+      "token_usage": {
+        "mode": "deterministic_fallback",
+        "budget_tokens": 40000,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "calls": 0,
+        "models_used": [],
+        "agents_executed": [
+          "coordinator",
+          "bug_analyst",
+          "security_analyst",
+          "performance_analyst",
+          "code_quality_analyst",
+          "verification_agent",
+          "test_analyst",
+          "report_agent"
+        ],
+        "rejected_ungrounded_count": 0,
+        "quality_metrics": {
+          "functions_analyzed": 2.0,
+          "avg_complexity": 1.0,
+          "max_complexity": 1.0
+        },
+        "architecture_impact": {
+          "modules_count": 1,
+          "edges_count": 0,
+          "circular_dependencies": [],
+          "high_fan_in_modules": [],
+          "summary": "Single-module or empty dependency graph."
+        },
+        "test_gaps": [
+          {
+            "file_path": "app/fast_worker.py",
+            "function_name": "pause_briefly",
+            "start_line": 5,
+            "end_line": 8,
+            "reason": "Project snapshot includes no test files covering this function.",
+            "priority": "medium"
+          },
+          {
+            "file_path": "app/fast_worker.py",
+            "function_name": "filter_allowed",
+            "start_line": 10,
+            "end_line": 12,
+            "reason": "Project snapshot includes no test files covering this function.",
+            "priority": "medium"
+          }
+        ],
+        "report_summary": {
+          "executive_summary": "Quality Score 100.0/100 across 1 Python module(s). Detected 0 verified finding(s): 0 critical, 0 high, 0 medium, 0 low, 0 info. Identified 2 untested function gap(s).",
+          "priority_actions": [],
+          "severity_counts": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0,
+            "info": 0
+          },
+          "quality_gate": {
+            "passed": true,
+            "evaluated_gates": [],
+            "violations": []
+          }
+        },
+        "applied_rules_count": 0,
+        "applied_learnings_count": 0,
+        "applied_learnings": [],
+        "quality_gate": {
+          "passed": true,
+          "evaluated_gates": [],
+          "violations": []
+        },
+        "cache_hit": false
+      },
+      "expected_summary": [],
+      "actual_findings": [],
+      "false_positives": [],
+      "false_negatives": [],
+      "fix_evaluations": [],
+      "ai_detection_output": {}
+    },
+    {
+      "case_id": "TC-024",
+      "suite": "duplication",
+      "language": "python",
+      "provenance_origin": "human_written",
+      "expected_ai_origin": null,
+      "expected_count": 1,
+      "actual_count": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "severity_matches": 0,
+      "severity_total": 0,
+      "detection_status": "FAIL",
+      "latency_ms": 1210,
+      "quality_score": 100.0,
+      "token_usage": {
+        "mode": "deterministic_fallback",
+        "budget_tokens": 40000,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "calls": 0,
+        "models_used": [],
+        "agents_executed": [
+          "coordinator",
+          "bug_analyst",
+          "security_analyst",
+          "performance_analyst",
+          "code_quality_analyst",
+          "architecture_analyst",
+          "verification_agent",
+          "test_analyst",
+          "report_agent"
+        ],
+        "rejected_ungrounded_count": 0,
+        "quality_metrics": {
+          "functions_analyzed": 2.0,
+          "avg_complexity": 4.0,
+          "max_complexity": 4.0
+        },
+        "architecture_impact": {
+          "modules_count": 2,
+          "edges_count": 0,
+          "circular_dependencies": [],
+          "high_fan_in_modules": [],
+          "summary": "Analyzed 2 module(s) with 0 internal import edge(s) and 0 circular dependency cycle(s)."
+        },
+        "test_gaps": [
+          {
+            "file_path": "app/invoice_calc.py",
+            "function_name": "calculate_invoice_total",
+            "start_line": 1,
+            "end_line": 8,
+            "reason": "Project snapshot includes no test files covering this function.",
+            "priority": "medium"
+          },
+          {
+            "file_path": "app/quote_calc.py",
+            "function_name": "calculate_quote_total",
+            "start_line": 1,
+            "end_line": 8,
+            "reason": "Project snapshot includes no test files covering this function.",
+            "priority": "medium"
+          }
+        ],
+        "report_summary": {
+          "executive_summary": "Quality Score 100.0/100 across 2 Python module(s). Detected 0 verified finding(s): 0 critical, 0 high, 0 medium, 0 low, 0 info. Identified 2 untested function gap(s).",
+          "priority_actions": [],
+          "severity_counts": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0,
+            "info": 0
+          },
+          "quality_gate": {
+            "passed": true,
+            "evaluated_gates": [],
+            "violations": []
+          }
+        },
+        "applied_rules_count": 0,
+        "applied_learnings_count": 0,
+        "applied_learnings": [],
+        "quality_gate": {
+          "passed": true,
+          "evaluated_gates": [],
+          "violations": []
+        },
+        "cache_hit": false
+      },
+      "expected_summary": [
+        {
+          "category": "code_quality",
+          "severity": "low",
+          "file_path": "app/quote_calc.py",
+          "line_range": [
+            1,
+            8
+          ],
+          "description": "Duplicated calculation logic matching app/invoice_calc.py",
+          "rule_hints": [],
+          "cwe_id": null,
+          "fixable_expected": false
+        }
+      ],
+      "actual_findings": [],
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "case_id": "TC-024",
+          "file_path": "app/quote_calc.py",
+          "line_range": [
+            1,
+            8
+          ],
+          "category": "code_quality",
+          "severity": "low",
+          "description": "Duplicated calculation logic matching app/invoice_calc.py"
+        }
+      ],
+      "fix_evaluations": [],
+      "ai_detection_output": {}
+    },
+    {
+      "case_id": "TC-025",
+      "suite": "duplication",
+      "language": "python",
+      "provenance_origin": "human_written",
+      "expected_ai_origin": null,
+      "expected_count": 0,
+      "actual_count": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "severity_matches": 0,
+      "severity_total": 0,
+      "detection_status": "TN_PASS",
+      "latency_ms": 1199,
+      "quality_score": 100.0,
+      "token_usage": {
+        "mode": "deterministic_fallback",
+        "budget_tokens": 40000,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "calls": 0,
+        "models_used": [],
+        "agents_executed": [
+          "coordinator",
+          "bug_analyst",
+          "security_analyst",
+          "performance_analyst",
+          "code_quality_analyst",
+          "architecture_analyst",
+          "verification_agent",
+          "test_analyst",
+          "report_agent"
+        ],
+        "rejected_ungrounded_count": 0,
+        "quality_metrics": {
+          "functions_analyzed": 2.0,
+          "avg_complexity": 1.5,
+          "max_complexity": 2.0
+        },
+        "architecture_impact": {
+          "modules_count": 2,
+          "edges_count": 1,
+          "circular_dependencies": [],
+          "high_fan_in_modules": [],
+          "summary": "Analyzed 2 module(s) with 1 internal import edge(s) and 0 circular dependency cycle(s)."
+        },
+        "test_gaps": [
+          {
+            "file_path": "app/invoice_ref.py",
+            "function_name": "invoice_total",
+            "start_line": 3,
+            "end_line": 4,
+            "reason": "Project snapshot includes no test files covering this function.",
+            "priority": "medium"
+          },
+          {
+            "file_path": "app/pricing_shared.py",
+            "function_name": "compute_net_total",
+            "start_line": 1,
+            "end_line": 4,
+            "reason": "Project snapshot includes no test files covering this function.",
+            "priority": "medium"
+          }
+        ],
+        "report_summary": {
+          "executive_summary": "Quality Score 100.0/100 across 2 Python module(s). Detected 0 verified finding(s): 0 critical, 0 high, 0 medium, 0 low, 0 info. Identified 2 untested function gap(s).",
+          "priority_actions": [],
+          "severity_counts": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0,
+            "info": 0
+          },
+          "quality_gate": {
+            "passed": true,
+            "evaluated_gates": [],
+            "violations": []
+          }
+        },
+        "applied_rules_count": 0,
+        "applied_learnings_count": 0,
+        "applied_learnings": [],
+        "quality_gate": {
+          "passed": true,
+          "evaluated_gates": [],
+          "violations": []
+        },
+        "cache_hit": false
+      },
+      "expected_summary": [],
+      "actual_findings": [],
+      "false_positives": [],
+      "false_negatives": [],
+      "fix_evaluations": [],
+      "ai_detection_output": {}
+    },
+    {
+      "case_id": "TC-026",
+      "suite": "dependency",
+      "language": "python",
+      "provenance_origin": "human_written",
+      "expected_ai_origin": null,
+      "expected_count": 3,
+      "actual_count": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 3,
+      "severity_matches": 0,
+      "severity_total": 0,
+      "detection_status": "FAIL",
+      "latency_ms": 1302,
+      "quality_score": 100.0,
+      "token_usage": {
+        "mode": "deterministic_fallback",
+        "budget_tokens": 40000,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "calls": 0,
+        "models_used": [],
+        "agents_executed": [
+          "coordinator",
+          "bug_analyst",
+          "security_analyst",
+          "performance_analyst",
+          "code_quality_analyst",
+          "verification_agent",
+          "test_analyst",
+          "report_agent"
+        ],
+        "rejected_ungrounded_count": 0,
+        "quality_metrics": {
+          "functions_analyzed": 1.0,
+          "avg_complexity": 1.0,
+          "max_complexity": 1.0
+        },
+        "architecture_impact": {
+          "modules_count": 1,
+          "edges_count": 0,
+          "circular_dependencies": [],
+          "high_fan_in_modules": [],
+          "summary": "Single-module or empty dependency graph."
+        },
+        "test_gaps": [
+          {
+            "file_path": "app/main.py",
+            "function_name": "health",
+            "start_line": 1,
+            "end_line": 2,
+            "reason": "Project snapshot includes no test files covering this function.",
+            "priority": "medium"
+          }
+        ],
+        "report_summary": {
+          "executive_summary": "Quality Score 100.0/100 across 1 Python module(s). Detected 0 verified finding(s): 0 critical, 0 high, 0 medium, 0 low, 0 info. Identified 1 untested function gap(s).",
+          "priority_actions": [],
+          "severity_counts": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0,
+            "info": 0
+          },
+          "quality_gate": {
+            "passed": true,
+            "evaluated_gates": [],
+            "violations": []
+          }
+        },
+        "applied_rules_count": 0,
+        "applied_learnings_count": 0,
+        "applied_learnings": [],
+        "quality_gate": {
+          "passed": true,
+          "evaluated_gates": [],
+          "violations": []
+        },
+        "cache_hit": false
+      },
+      "expected_summary": [
+        {
+          "category": "dependency",
+          "severity": "high",
+          "file_path": "requirements.txt",
+          "line_range": [
+            1,
+            1
+          ],
+          "description": "pyyaml==5.3.1 affected by arbitrary code execution CVE-2020-14343",
+          "rule_hints": [],
+          "cwe_id": null,
+          "fixable_expected": false
+        },
+        {
+          "category": "dependency",
+          "severity": "medium",
+          "file_path": "requirements.txt",
+          "line_range": [
+            2,
+            2
+          ],
+          "description": "urllib3==1.26.4 affected by ReDoS CVE-2021-33503",
+          "rule_hints": [],
+          "cwe_id": null,
+          "fixable_expected": false
+        },
+        {
+          "category": "dependency",
+          "severity": "high",
+          "file_path": "requirements.txt",
+          "line_range": [
+            3,
+            3
+          ],
+          "description": "requests==2.19.0 affected by credential leak CVE-2018-18074",
+          "rule_hints": [],
+          "cwe_id": null,
+          "fixable_expected": false
+        }
+      ],
+      "actual_findings": [],
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "case_id": "TC-026",
+          "file_path": "requirements.txt",
+          "line_range": [
+            1,
+            1
+          ],
+          "category": "dependency",
+          "severity": "high",
+          "description": "pyyaml==5.3.1 affected by arbitrary code execution CVE-2020-14343"
+        },
+        {
+          "case_id": "TC-026",
+          "file_path": "requirements.txt",
+          "line_range": [
+            2,
+            2
+          ],
+          "category": "dependency",
+          "severity": "medium",
+          "description": "urllib3==1.26.4 affected by ReDoS CVE-2021-33503"
+        },
+        {
+          "case_id": "TC-026",
+          "file_path": "requirements.txt",
+          "line_range": [
+            3,
+            3
+          ],
+          "category": "dependency",
+          "severity": "high",
+          "description": "requests==2.19.0 affected by credential leak CVE-2018-18074"
+        }
+      ],
+      "fix_evaluations": [],
+      "ai_detection_output": {}
+    },
+    {
+      "case_id": "TC-027",
+      "suite": "dependency",
+      "language": "python",
+      "provenance_origin": "human_written",
+      "expected_ai_origin": null,
+      "expected_count": 0,
+      "actual_count": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "severity_matches": 0,
+      "severity_total": 0,
+      "detection_status": "TN_PASS",
+      "latency_ms": 1206,
+      "quality_score": 100.0,
+      "token_usage": {
+        "mode": "deterministic_fallback",
+        "budget_tokens": 40000,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "calls": 0,
+        "models_used": [],
+        "agents_executed": [
+          "coordinator",
+          "bug_analyst",
+          "security_analyst",
+          "performance_analyst",
+          "code_quality_analyst",
+          "verification_agent",
+          "test_analyst",
+          "report_agent"
+        ],
+        "rejected_ungrounded_count": 0,
+        "quality_metrics": {
+          "functions_analyzed": 1.0,
+          "avg_complexity": 1.0,
+          "max_complexity": 1.0
+        },
+        "architecture_impact": {
+          "modules_count": 1,
+          "edges_count": 0,
+          "circular_dependencies": [],
+          "high_fan_in_modules": [],
+          "summary": "Single-module or empty dependency graph."
+        },
+        "test_gaps": [
+          {
+            "file_path": "app/main.py",
+            "function_name": "ok",
+            "start_line": 1,
+            "end_line": 2,
+            "reason": "Project snapshot includes no test files covering this function.",
+            "priority": "medium"
+          }
+        ],
+        "report_summary": {
+          "executive_summary": "Quality Score 100.0/100 across 1 Python module(s). Detected 0 verified finding(s): 0 critical, 0 high, 0 medium, 0 low, 0 info. Identified 1 untested function gap(s).",
+          "priority_actions": [],
+          "severity_counts": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0,
+            "info": 0
+          },
+          "quality_gate": {
+            "passed": true,
+            "evaluated_gates": [],
+            "violations": []
+          }
+        },
+        "applied_rules_count": 0,
+        "applied_learnings_count": 0,
+        "applied_learnings": [],
+        "quality_gate": {
+          "passed": true,
+          "evaluated_gates": [],
+          "violations": []
+        },
+        "cache_hit": false
+      },
+      "expected_summary": [],
+      "actual_findings": [],
+      "false_positives": [],
+      "false_negatives": [],
+      "fix_evaluations": [],
+      "ai_detection_output": {}
+    },
+    {
+      "case_id": "TC-028",
+      "suite": "ai_provenance",
+      "language": "python",
+      "provenance_origin": "ai_generated",
+      "expected_ai_origin": "ai",
+      "expected_count": 0,
+      "actual_count": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "severity_matches": 0,
+      "severity_total": 0,
+      "detection_status": "TN_PASS",
+      "latency_ms": 1192,
+      "quality_score": 100.0,
+      "token_usage": {
+        "mode": "deterministic_fallback",
+        "budget_tokens": 40000,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "calls": 0,
+        "models_used": [],
+        "agents_executed": [
+          "coordinator",
+          "bug_analyst",
+          "security_analyst",
+          "performance_analyst",
+          "code_quality_analyst",
+          "verification_agent",
+          "test_analyst",
+          "report_agent"
+        ],
+        "rejected_ungrounded_count": 0,
+        "quality_metrics": {
+          "functions_analyzed": 1.0,
+          "avg_complexity": 3.0,
+          "max_complexity": 3.0
+        },
+        "architecture_impact": {
+          "modules_count": 1,
+          "edges_count": 0,
+          "circular_dependencies": [],
+          "high_fan_in_modules": [],
+          "summary": "Single-module or empty dependency graph."
+        },
+        "test_gaps": [
+          {
+            "file_path": "app/ai_clean_validator.py",
+            "function_name": "validate_email_address",
+            "start_line": 7,
+            "end_line": 23,
+            "reason": "Project snapshot includes no test files covering this function.",
+            "priority": "medium"
+          }
+        ],
+        "report_summary": {
+          "executive_summary": "Quality Score 100.0/100 across 1 Python module(s). Detected 0 verified finding(s): 0 critical, 0 high, 0 medium, 0 low, 0 info. Identified 1 untested function gap(s).",
+          "priority_actions": [],
+          "severity_counts": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0,
+            "info": 0
+          },
+          "quality_gate": {
+            "passed": true,
+            "evaluated_gates": [],
+            "violations": []
+          }
+        },
+        "applied_rules_count": 0,
+        "applied_learnings_count": 0,
+        "applied_learnings": [],
+        "quality_gate": {
+          "passed": true,
+          "evaluated_gates": [],
+          "violations": []
+        },
+        "cache_hit": false
+      },
+      "expected_summary": [],
+      "actual_findings": [],
+      "false_positives": [],
+      "false_negatives": [],
+      "fix_evaluations": [],
+      "ai_detection_output": {
+        "implemented": false,
+        "predicted_origin": null,
+        "confidence": null,
+        "defect_findings_count": 0,
+        "note": "Engine 04 (AI-Code Pattern Analysis) is not implemented in codebase."
+      }
+    },
+    {
+      "case_id": "TC-029",
+      "suite": "ai_provenance",
+      "language": "python",
+      "provenance_origin": "ai_generated",
+      "expected_ai_origin": "ai",
+      "expected_count": 2,
+      "actual_count": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "severity_matches": 2,
+      "severity_total": 2,
+      "detection_status": "PASS",
+      "latency_ms": 1207,
+      "quality_score": 91.0,
+      "token_usage": {
+        "mode": "deterministic_fallback",
+        "budget_tokens": 40000,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "calls": 0,
+        "models_used": [],
+        "agents_executed": [
+          "coordinator",
+          "bug_analyst",
+          "security_analyst",
+          "performance_analyst",
+          "code_quality_analyst",
+          "verification_agent",
+          "test_analyst",
+          "report_agent"
+        ],
+        "rejected_ungrounded_count": 0,
+        "quality_metrics": {
+          "functions_analyzed": 1.0,
+          "avg_complexity": 2.0,
+          "max_complexity": 2.0
+        },
+        "architecture_impact": {
+          "modules_count": 1,
+          "edges_count": 0,
+          "circular_dependencies": [],
+          "high_fan_in_modules": [],
+          "summary": "Single-module or empty dependency graph."
+        },
+        "test_gaps": [
+          {
+            "file_path": "app/ai_config_loader.py",
+            "function_name": "load_merged_config",
+            "start_line": 5,
+            "end_line": 21,
+            "reason": "Function resides in a module with active findings and has no detected test calls.",
+            "priority": "high"
+          }
+        ],
+        "report_summary": {
+          "executive_summary": "Quality Score 91.0/100 across 1 Python module(s). Detected 2 verified finding(s): 0 critical, 0 high, 2 medium, 0 low, 0 info. Identified 1 untested function gap(s).",
+          "priority_actions": [
+            "FIND-001 (MEDIUM) app/ai_config_loader.py:5 \u2014 Mutable default argument in function 'load_merged_config'",
+            "FIND-002 (MEDIUM) app/ai_config_loader.py:16 \u2014 [B506] Use of unsafe yaml load. Allows instantiation of arbitrary objects. Consider yaml.safe_load()."
+          ],
+          "severity_counts": {
+            "critical": 0,
+            "high": 0,
+            "medium": 2,
+            "low": 0,
+            "info": 0
+          },
+          "quality_gate": {
+            "passed": true,
+            "evaluated_gates": [],
+            "violations": []
+          }
+        },
+        "applied_rules_count": 0,
+        "applied_learnings_count": 0,
+        "applied_learnings": [],
+        "quality_gate": {
+          "passed": true,
+          "evaluated_gates": [],
+          "violations": []
+        },
+        "cache_hit": false
+      },
+      "expected_summary": [
+        {
+          "category": "bug_risk",
+          "severity": "medium",
+          "file_path": "app/ai_config_loader.py",
+          "line_range": [
+            5,
+            5
+          ],
+          "description": "Mutable default dict argument 'overrides={}'",
+          "rule_hints": [
+            "PY-MUTABLE-DEFAULT"
+          ],
+          "cwe_id": null,
+          "fixable_expected": true
+        },
+        {
+          "category": "security",
+          "severity": "medium",
+          "file_path": "app/ai_config_loader.py",
+          "line_range": [
+            16,
+            16
+          ],
+          "description": "Unsafe yaml.load with Loader=yaml.Loader",
+          "rule_hints": [
+            "BANDIT-B506",
+            "RUFF-S506"
+          ],
+          "cwe_id": "CWE-502",
+          "fixable_expected": false
+        }
+      ],
+      "actual_findings": [
+        {
+          "code": "FIND-001",
+          "engine": "bug_analyst",
+          "category": "bug_risk",
+          "title": "Mutable default argument in function 'load_merged_config'",
+          "severity": "medium",
+          "confidence": 0.95,
+          "file_path": "app/ai_config_loader.py",
+          "start_line": 5,
+          "end_line": 5,
+          "cwe_id": null,
+          "rule_ids": [
+            "PY-MUTABLE-DEFAULT"
+          ],
+          "verification_status": "evidence_supported"
+        },
+        {
+          "code": "FIND-002",
+          "engine": "security_analyst",
+          "category": "security",
+          "title": "[B506] Use of unsafe yaml load. Allows instantiation of arbitrary objects. Consider yaml.safe_load().",
+          "severity": "medium",
+          "confidence": 0.9,
+          "file_path": "app/ai_config_loader.py",
+          "start_line": 16,
+          "end_line": 16,
+          "cwe_id": "CWE-20",
+          "rule_ids": [
+            "RUFF-S506",
+            "BANDIT-B506"
+          ],
+          "verification_status": "evidence_supported"
+        }
+      ],
+      "false_positives": [],
+      "false_negatives": [],
+      "fix_evaluations": [
+        {
+          "case_id": "TC-029",
+          "finding_code": "FIND-001",
+          "finding_title": "Mutable default argument in function 'load_merged_config'",
+          "fix_generated": true,
+          "patch_applies_cleanly": true,
+          "sentinel_repro_failed_before": true,
+          "sentinel_verify_passed": false,
+          "functional_before_passed": true,
+          "functional_after_passed": true,
+          "functional_preserved": true,
+          "security_improved": true,
+          "introduced_new_findings": [],
+          "notes": ""
+        }
+      ],
+      "ai_detection_output": {
+        "implemented": false,
+        "predicted_origin": null,
+        "confidence": null,
+        "defect_findings_count": 2,
+        "note": "Engine 04 (AI-Code Pattern Analysis) is not implemented in codebase."
+      }
+    },
+    {
+      "case_id": "TC-030",
+      "suite": "ai_provenance",
+      "language": "python",
+      "provenance_origin": "human_written",
+      "expected_ai_origin": "human",
+      "expected_count": 0,
+      "actual_count": 1,
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "severity_matches": 0,
+      "severity_total": 0,
+      "detection_status": "TN_FAIL",
+      "latency_ms": 1224,
+      "quality_score": 99.7,
+      "token_usage": {
+        "mode": "deterministic_fallback",
+        "budget_tokens": 40000,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "calls": 0,
+        "models_used": [],
+        "agents_executed": [
+          "coordinator",
+          "bug_analyst",
+          "security_analyst",
+          "performance_analyst",
+          "code_quality_analyst",
+          "verification_agent",
+          "test_analyst",
+          "report_agent"
+        ],
+        "rejected_ungrounded_count": 0,
+        "quality_metrics": {
+          "functions_analyzed": 1.0,
+          "avg_complexity": 2.0,
+          "max_complexity": 2.0
+        },
+        "architecture_impact": {
+          "modules_count": 1,
+          "edges_count": 0,
+          "circular_dependencies": [],
+          "high_fan_in_modules": [],
+          "summary": "Single-module or empty dependency graph."
+        },
+        "test_gaps": [
+          {
+            "file_path": "app/human_clean.py",
+            "function_name": "compute_backoff_seconds",
+            "start_line": 3,
+            "end_line": 8,
+            "reason": "Project snapshot includes no test files covering this function.",
+            "priority": "medium"
+          }
+        ],
+        "report_summary": {
+          "executive_summary": "Quality Score 99.7/100 across 1 Python module(s). Detected 1 verified finding(s): 0 critical, 0 high, 0 medium, 0 low, 1 info. Identified 1 untested function gap(s).",
+          "priority_actions": [
+            "FIND-001 (INFO) app/human_clean.py:3 \u2014 [E501] Line too long (89 > 88)"
+          ],
+          "severity_counts": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0,
+            "info": 1
+          },
+          "quality_gate": {
+            "passed": true,
+            "evaluated_gates": [],
+            "violations": []
+          }
+        },
+        "applied_rules_count": 0,
+        "applied_learnings_count": 0,
+        "applied_learnings": [],
+        "quality_gate": {
+          "passed": true,
+          "evaluated_gates": [],
+          "violations": []
+        },
+        "cache_hit": false
+      },
+      "expected_summary": [],
+      "actual_findings": [
+        {
+          "code": "FIND-001",
+          "engine": "code_quality_analyst",
+          "category": "style_or_lint",
+          "title": "[E501] Line too long (89 > 88)",
+          "severity": "info",
+          "confidence": 0.9,
+          "file_path": "app/human_clean.py",
+          "start_line": 3,
+          "end_line": 3,
+          "cwe_id": null,
+          "rule_ids": [
+            "RUFF-E501"
+          ],
+          "verification_status": "evidence_supported"
+        }
+      ],
+      "false_positives": [
+        {
+          "case_id": "TC-030",
+          "code": "FIND-001",
+          "engine": "code_quality_analyst",
+          "category": "style_or_lint",
+          "title": "[E501] Line too long (89 > 88)",
+          "severity": "info",
+          "confidence": 0.9,
+          "file_path": "app/human_clean.py",
+          "start_line": 3,
+          "end_line": 3,
+          "cwe_id": null,
+          "rule_ids": [
+            "RUFF-E501"
+          ],
+          "verification_status": "evidence_supported"
+        }
+      ],
+      "false_negatives": [],
+      "fix_evaluations": [],
+      "ai_detection_output": {
+        "implemented": false,
+        "predicted_origin": null,
+        "confidence": null,
+        "defect_findings_count": 1,
+        "note": "Engine 04 (AI-Code Pattern Analysis) is not implemented in codebase."
+      }
+    },
+    {
+      "case_id": "TC-031",
+      "suite": "ai_provenance",
+      "language": "python",
+      "provenance_origin": "human_written",
+      "expected_ai_origin": "human",
+      "expected_count": 2,
+      "actual_count": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "severity_matches": 1,
+      "severity_total": 2,
+      "detection_status": "PASS",
+      "latency_ms": 1188,
+      "quality_score": 85.5,
+      "token_usage": {
+        "mode": "deterministic_fallback",
+        "budget_tokens": 40000,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "calls": 0,
+        "models_used": [],
+        "agents_executed": [
+          "coordinator",
+          "bug_analyst",
+          "security_analyst",
+          "performance_analyst",
+          "code_quality_analyst",
+          "verification_agent",
+          "test_analyst",
+          "report_agent"
+        ],
+        "rejected_ungrounded_count": 0,
+        "quality_metrics": {
+          "functions_analyzed": 1.0,
+          "avg_complexity": 2.0,
+          "max_complexity": 2.0
+        },
+        "architecture_impact": {
+          "modules_count": 1,
+          "edges_count": 0,
+          "circular_dependencies": [],
+          "high_fan_in_modules": [],
+          "summary": "Single-module or empty dependency graph."
+        },
+        "test_gaps": [
+          {
+            "file_path": "app/human_legacy.py",
+            "function_name": "calc",
+            "start_line": 1,
+            "end_line": 5,
+            "reason": "Function resides in a module with active findings and has no detected test calls.",
+            "priority": "high"
+          }
+        ],
+        "report_summary": {
+          "executive_summary": "Quality Score 85.5/100 across 1 Python module(s). Detected 2 verified finding(s): 0 critical, 1 high, 1 medium, 0 low, 0 info. Identified 1 untested function gap(s).",
+          "priority_actions": [
+            "FIND-001 (HIGH) app/human_legacy.py:3 \u2014 [S307] Use of possibly insecure function; consider using `ast.literal_eval`",
+            "FIND-002 (MEDIUM) app/human_legacy.py:4 \u2014 Bare except clause catches system-exiting exceptions"
+          ],
+          "severity_counts": {
+            "critical": 0,
+            "high": 1,
+            "medium": 1,
+            "low": 0,
+            "info": 0
+          },
+          "quality_gate": {
+            "passed": true,
+            "evaluated_gates": [],
+            "violations": []
+          }
+        },
+        "applied_rules_count": 0,
+        "applied_learnings_count": 0,
+        "applied_learnings": [],
+        "quality_gate": {
+          "passed": true,
+          "evaluated_gates": [],
+          "violations": []
+        },
+        "cache_hit": false
+      },
+      "expected_summary": [
+        {
+          "category": "security",
+          "severity": "medium",
+          "file_path": "app/human_legacy.py",
+          "line_range": [
+            3,
+            3
+          ],
+          "description": "Unsafe eval()",
+          "rule_hints": [
+            "BANDIT-B307",
+            "RUFF-S307"
+          ],
+          "cwe_id": "CWE-95",
+          "fixable_expected": true
+        },
+        {
+          "category": "error_handling",
+          "severity": "medium",
+          "file_path": "app/human_legacy.py",
+          "line_range": [
+            4,
+            5
+          ],
+          "description": "Bare except clause",
+          "rule_hints": [
+            "PY-BARE-EXCEPT"
+          ],
+          "cwe_id": null,
+          "fixable_expected": true
+        }
+      ],
+      "actual_findings": [
+        {
+          "code": "FIND-001",
+          "engine": "security_analyst",
+          "category": "security",
+          "title": "[S307] Use of possibly insecure function; consider using `ast.literal_eval`",
+          "severity": "high",
+          "confidence": 0.9,
+          "file_path": "app/human_legacy.py",
+          "start_line": 3,
+          "end_line": 3,
+          "cwe_id": "CWE-78",
+          "rule_ids": [
+            "RUFF-S307",
+            "BANDIT-B307"
+          ],
+          "verification_status": "evidence_supported"
+        },
+        {
+          "code": "FIND-002",
+          "engine": "bug_analyst",
+          "category": "error_handling",
+          "title": "Bare except clause catches system-exiting exceptions",
+          "severity": "medium",
+          "confidence": 0.95,
+          "file_path": "app/human_legacy.py",
+          "start_line": 4,
+          "end_line": 5,
+          "cwe_id": null,
+          "rule_ids": [
+            "PY-BARE-EXCEPT"
+          ],
+          "verification_status": "evidence_supported"
+        }
+      ],
+      "false_positives": [],
+      "false_negatives": [],
+      "fix_evaluations": [
+        {
+          "case_id": "TC-031",
+          "finding_code": "FIND-001",
+          "finding_title": "[S307] Use of possibly insecure function; consider using `ast.literal_eval`",
+          "fix_generated": true,
+          "patch_applies_cleanly": true,
+          "sentinel_repro_failed_before": true,
+          "sentinel_verify_passed": true,
+          "functional_before_passed": true,
+          "functional_after_passed": true,
+          "functional_preserved": true,
+          "security_improved": true,
+          "introduced_new_findings": [],
+          "notes": ""
+        },
+        {
+          "case_id": "TC-031",
+          "finding_code": "FIND-002",
+          "finding_title": "Bare except clause catches system-exiting exceptions",
+          "fix_generated": true,
+          "patch_applies_cleanly": true,
+          "sentinel_repro_failed_before": true,
+          "sentinel_verify_passed": true,
+          "functional_before_passed": true,
+          "functional_after_passed": true,
+          "functional_preserved": true,
+          "security_improved": false,
+          "introduced_new_findings": [
+            "RUFF-BLE001 (app/human_legacy.py:4)"
+          ],
+          "notes": ""
+        }
+      ],
+      "ai_detection_output": {
+        "implemented": false,
+        "predicted_origin": null,
+        "confidence": null,
+        "defect_findings_count": 2,
+        "note": "Engine 04 (AI-Code Pattern Analysis) is not implemented in codebase."
+      }
+    },
+    {
+      "case_id": "TC-032",
+      "suite": "ai_provenance",
+      "language": "python",
+      "provenance_origin": "mixed_ai_human",
+      "expected_ai_origin": "mixed",
+      "expected_count": 1,
+      "actual_count": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "severity_matches": 1,
+      "severity_total": 1,
+      "detection_status": "PASS",
+      "latency_ms": 1165,
+      "quality_score": 98.5,
+      "token_usage": {
+        "mode": "deterministic_fallback",
+        "budget_tokens": 40000,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "calls": 0,
+        "models_used": [],
+        "agents_executed": [
+          "coordinator",
+          "bug_analyst",
+          "security_analyst",
+          "performance_analyst",
+          "code_quality_analyst",
+          "verification_agent",
+          "test_analyst",
+          "report_agent"
+        ],
+        "rejected_ungrounded_count": 0,
+        "quality_metrics": {
+          "functions_analyzed": 1.0,
+          "avg_complexity": 2.0,
+          "max_complexity": 2.0
+        },
+        "architecture_impact": {
+          "modules_count": 1,
+          "edges_count": 0,
+          "circular_dependencies": [],
+          "high_fan_in_modules": [],
+          "summary": "Single-module or empty dependency graph."
+        },
+        "test_gaps": [
+          {
+            "file_path": "app/mixed_paginator.py",
+            "function_name": "decode_cursor",
+            "start_line": 6,
+            "end_line": 11,
+            "reason": "Project snapshot includes no test files covering this function.",
+            "priority": "medium"
+          }
+        ],
+        "report_summary": {
+          "executive_summary": "Quality Score 98.5/100 across 1 Python module(s). Detected 1 verified finding(s): 0 critical, 0 high, 0 medium, 1 low, 0 info. Identified 1 untested function gap(s).",
+          "priority_actions": [
+            "FIND-001 (LOW) app/mixed_paginator.py:4 \u2014 [F401] `os` imported but unused"
+          ],
+          "severity_counts": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 1,
+            "info": 0
+          },
+          "quality_gate": {
+            "passed": true,
+            "evaluated_gates": [],
+            "violations": []
+          }
+        },
+        "applied_rules_count": 0,
+        "applied_learnings_count": 0,
+        "applied_learnings": [],
+        "quality_gate": {
+          "passed": true,
+          "evaluated_gates": [],
+          "violations": []
+        },
+        "cache_hit": false
+      },
+      "expected_summary": [
+        {
+          "category": "code_quality",
+          "severity": "low",
+          "file_path": "app/mixed_paginator.py",
+          "line_range": [
+            4,
+            4
+          ],
+          "description": "Unused import 'os' left after human edit",
+          "rule_hints": [
+            "RUFF-F401"
+          ],
+          "cwe_id": null,
+          "fixable_expected": false
+        }
+      ],
+      "actual_findings": [
+        {
+          "code": "FIND-001",
+          "engine": "code_quality_analyst",
+          "category": "code_quality",
+          "title": "[F401] `os` imported but unused",
+          "severity": "low",
+          "confidence": 0.92,
+          "file_path": "app/mixed_paginator.py",
+          "start_line": 4,
+          "end_line": 4,
+          "cwe_id": null,
+          "rule_ids": [
+            "RUFF-F401"
+          ],
+          "verification_status": "evidence_supported"
+        }
+      ],
+      "false_positives": [],
+      "false_negatives": [],
+      "fix_evaluations": [],
+      "ai_detection_output": {
+        "implemented": false,
+        "predicted_origin": null,
+        "confidence": null,
+        "defect_findings_count": 1,
+        "note": "Engine 04 (AI-Code Pattern Analysis) is not implemented in codebase."
+      }
+    },
+    {
+      "case_id": "TC-033",
+      "suite": "multilingual",
+      "language": "javascript",
+      "provenance_origin": "human_written",
+      "expected_ai_origin": null,
+      "expected_count": 1,
+      "actual_count": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "severity_matches": 0,
+      "severity_total": 0,
+      "detection_status": "UNSUPPORTED",
+      "latency_ms": 1209,
+      "quality_score": 100.0,
+      "token_usage": {
+        "mode": "deterministic_fallback",
+        "budget_tokens": 40000,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "calls": 0,
+        "models_used": [],
+        "agents_executed": [
+          "coordinator",
+          "bug_analyst",
+          "security_analyst",
+          "performance_analyst",
+          "code_quality_analyst",
+          "verification_agent",
+          "test_analyst",
+          "report_agent"
+        ],
+        "rejected_ungrounded_count": 0,
+        "quality_metrics": {
+          "functions_analyzed": 1.0,
+          "avg_complexity": 1.0,
+          "max_complexity": 1.0
+        },
+        "architecture_impact": {
+          "modules_count": 1,
+          "edges_count": 0,
+          "circular_dependencies": [],
+          "high_fan_in_modules": [],
+          "summary": "Single-module or empty dependency graph."
+        },
+        "test_gaps": [
+          {
+            "file_path": "app/main.py",
+            "function_name": "ping",
+            "start_line": 1,
+            "end_line": 2,
+            "reason": "Project snapshot includes no test files covering this function.",
+            "priority": "medium"
+          }
+        ],
+        "report_summary": {
+          "executive_summary": "Quality Score 100.0/100 across 1 Python module(s). Detected 0 verified finding(s): 0 critical, 0 high, 0 medium, 0 low, 0 info. Identified 1 untested function gap(s).",
+          "priority_actions": [],
+          "severity_counts": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0,
+            "info": 0
+          },
+          "quality_gate": {
+            "passed": true,
+            "evaluated_gates": [],
+            "violations": []
+          }
+        },
+        "applied_rules_count": 0,
+        "applied_learnings_count": 0,
+        "applied_learnings": [],
+        "quality_gate": {
+          "passed": true,
+          "evaluated_gates": [],
+          "violations": []
+        },
+        "cache_hit": false
+      },
+      "expected_summary": [
+        {
+          "category": "security",
+          "severity": "high",
+          "file_path": "frontend/unsafe.js",
+          "line_range": [
+            2,
+            2
+          ],
+          "description": "Unsafe eval() in JavaScript source",
+          "rule_hints": [],
+          "cwe_id": "CWE-95",
+          "fixable_expected": false
+        }
+      ],
+      "actual_findings": [],
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "case_id": "TC-033",
+          "file_path": "frontend/unsafe.js",
+          "line_range": [
+            2,
+            2
+          ],
+          "category": "security",
+          "severity": "high",
+          "description": "Unsafe eval() in JavaScript source"
+        }
+      ],
+      "fix_evaluations": [],
+      "ai_detection_output": {}
+    }
+  ],
+  "scale_benchmarks": [
+    {
+      "name": "PERF-CACHE-TC014",
+      "file_count": 1,
+      "total_lines": 16,
+      "seeded_defects": 4,
+      "detected_defects": 6,
+      "total_findings": 6,
+      "parse_ms": 4.66,
+      "scan_ms": 1167.39,
+      "pipeline_ms": 16.82,
+      "total_ms": 1188.87,
+      "peak_tracemalloc_mb": 0.0,
+      "rss_mb": 104.34,
+      "cache_hit_ms": 3.4399,
+      "notes": "Cold pipeline vs in-memory AnalysisCache hit on TC-014."
+    },
+    {
+      "name": "PERF-LARGE-2500L",
+      "file_count": 1,
+      "total_lines": 2425,
+      "seeded_defects": 5,
+      "detected_defects": 5,
+      "total_findings": 5,
+      "parse_ms": 357.75,
+      "scan_ms": 1787.42,
+      "pipeline_ms": 14.37,
+      "total_ms": 2159.54,
+      "peak_tracemalloc_mb": 7.4,
+      "rss_mb": 109.82,
+      "cache_hit_ms": null,
+      "notes": "Single large Python file scale test."
+    },
+    {
+      "name": "PERF-LARGE-10000L",
+      "file_count": 1,
+      "total_lines": 9851,
+      "seeded_defects": 10,
+      "detected_defects": 10,
+      "total_findings": 10,
+      "parse_ms": 1608.34,
+      "scan_ms": 3457.69,
+      "pipeline_ms": 23.31,
+      "total_ms": 5089.34,
+      "peak_tracemalloc_mb": 30.19,
+      "rss_mb": 115.92,
+      "cache_hit_ms": null,
+      "notes": "Single large Python file scale test."
+    },
+    {
+      "name": "PERF-REPO-30",
+      "file_count": 31,
+      "total_lines": 104,
+      "seeded_defects": 12,
+      "detected_defects": 16,
+      "total_findings": 16,
+      "parse_ms": 75.34,
+      "scan_ms": 1201.98,
+      "pipeline_ms": 33.74,
+      "total_ms": 1311.06,
+      "peak_tracemalloc_mb": 0.4,
+      "rss_mb": 115.17,
+      "cache_hit_ms": null,
+      "notes": "31 Python files (30 modules + __init__.py), 4 import edges, 2 cycles detected. Coordinator caps LLM prioritized_files at 20 while deterministic scanners cover all 31."
+    }
+  ]
+}

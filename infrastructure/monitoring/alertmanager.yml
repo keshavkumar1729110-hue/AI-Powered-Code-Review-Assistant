@@ -1,0 +1,28 @@
+# =============================================================================
+# Sentinel AI — Alertmanager Routing Configuration (PREPARATION TEMPLATE)
+# =============================================================================
+global:
+  resolve_timeout: 5m
+
+route:
+  group_by: ["alertname", "severity", "team"]
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+  receiver: engineering-alerts
+  routes:
+    - matchers:
+        - severity = "critical"
+      receiver: oncall-critical
+      repeat_interval: 15m
+
+receivers:
+  - name: oncall-critical
+    webhook_configs:
+      - url: "http://127.0.0.1:9999/replace-with-pagerduty-or-opsgenie-bridge"
+        send_resolved: true
+
+  - name: engineering-alerts
+    webhook_configs:
+      - url: "http://127.0.0.1:9999/replace-with-slack-alert-webhook"
+        send_resolved: true

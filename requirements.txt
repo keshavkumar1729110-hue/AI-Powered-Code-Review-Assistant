@@ -1,0 +1,4 @@
+# Root wrapper so PaaS platforms (e.g., Render) install from the single
+# source of truth at backend/requirements.txt instead of failing with
+# "requirements.txt not found" or attempting Poetry packaging.
+-r backend/requirements.txt

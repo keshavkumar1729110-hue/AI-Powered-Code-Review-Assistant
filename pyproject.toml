@@ -1,0 +1,17 @@
+[project]
+name = "sentinel-ai"
+version = "0.1.0"
+description = "Independent evidence-based AI code review and software intelligence platform."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+exclude = [".venv", "frontend", "storage"]
+
+[tool.ruff.lint]
+ignore = ["B008", "UP046"]

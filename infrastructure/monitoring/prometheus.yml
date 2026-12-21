@@ -1,0 +1,59 @@
+# =============================================================================
+# Sentinel AI — Production Prometheus Scrape Configuration
+# =============================================================================
+# Runs strictly inside the private monitoring/internal network.
+# Deploy alongside exporters (postgres-exporter, redis-exporter, celery-exporter,
+# nginx-prometheus-exporter, cadvisor, blackbox-exporter) when provisioned.
+# =============================================================================
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    service: sentinel-ai
+    environment: production
+
+rule_files:
+  - /etc/prometheus/alert_rules.yml
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # Blackbox HTTP probe against internal FastAPI /api/v1/health endpoint
+  - job_name: sentinel_api_health
+    metrics_path: /probe
+    params:
+      module: [http_2xx_health_json]
+    static_configs:
+      - targets:
+          - http://api:8000/api/v1/health
+          - http://frontend:3000/
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox-exporter:9115
+
+  - job_name: postgres_exporter
+    static_configs:
+      - targets: ["postgres-exporter:9187"]
+
+  - job_name: redis_exporter
+    static_configs:
+      - targets: ["redis-exporter:9121"]
+
+  - job_name: celery_exporter
+    static_configs:
+      - targets: ["celery-exporter:9808"]
+
+  - job_name: nginx_exporter
+    static_configs:
+      - targets: ["nginx-exporter:9113"]
+
+  - job_name: cadvisor
+    static_configs:
+      - targets: ["cadvisor:8080"]

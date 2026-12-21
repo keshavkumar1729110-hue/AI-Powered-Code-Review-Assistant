@@ -1,0 +1,111 @@
+# Render Blueprint for Sentinel AI (₹0 Free Tier)
+# Docs: https://render.com/docs/blueprint-spec
+#
+# Services provisioned:
+# 1. sentinel-ai-db   — Free PostgreSQL 16 (supports pgcrypto + pgvector; expires after 30 days on Render free tier)
+# 2. sentinel-ai-api  — Free Python Web Service (FastAPI + Uvicorn; 512 MB RAM; spins down after 15m idle)
+# 3. sentinel-ai-web  — Free Static Site (Next.js static export from frontend/out; global CDN, no spin-down)
+#
+# Note: Redis/Celery are optional and intentionally omitted on the free tier.
+# The backend safely falls back to in-memory rate limiting/JWT revocation and
+# FastAPI BackgroundTasks for review execution.
+#
+# Note: Untrusted code execution inside the sandbox runner stays fail-closed on
+# Render (no Docker daemon / gVisor socket exposed). Static/AST/security/quality
+# analysis and fix suggestions work without executing untrusted code.
+
+databases:
+  - name: sentinel-ai-db
+    plan: free
+    databaseName: sentinel_ai
+    user: sentinel_app
+    postgresMajorVersion: "16"
+
+services:
+  - type: web
+    name: sentinel-ai-api
+    runtime: python
+    plan: free
+    branch: main
+    autoDeploy: true
+    buildCommand: pip install --upgrade pip && pip install -r backend/requirements.txt
+    startCommand: alembic upgrade head && exec uvicorn backend.main:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1 --proxy-headers
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.9
+      - key: APP_NAME
+        value: "Sentinel AI"
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: LOG_LEVEL
+        value: INFO
+      - key: API_V1_PREFIX
+        value: /api/v1
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sentinel-ai-db
+          property: connectionString
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: JWT_ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "30"
+      - key: REFRESH_TOKEN_EXPIRE_DAYS
+        value: "7"
+      - key: REDIS_URL
+        value: ""
+      - key: CELERY_BROKER_URL
+        value: ""
+      - key: CELERY_RESULT_BACKEND
+        value: ""
+      - key: STORAGE_ROOT
+        value: /tmp/sentinel-storage
+      - key: MAX_UPLOAD_MB
+        value: "10"
+      - key: RATE_LIMIT_ENABLED
+        value: "true"
+      - key: CORS_ORIGINS
+        value: https://sentinel-ai-web.onrender.com
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_FAST_MODEL
+        value: gemini-2.5-flash
+      - key: LLM_REASONING_MODEL
+        value: gemini-2.5-pro
+
+  - type: web
+    name: sentinel-ai-web
+    runtime: static
+    branch: main
+    autoDeploy: true
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: out
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_OUTPUT_EXPORT
+        value: "true"
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      - key: NEXT_PUBLIC_API_URL
+        value: https://sentinel-ai-api.onrender.com/api/v1
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=()

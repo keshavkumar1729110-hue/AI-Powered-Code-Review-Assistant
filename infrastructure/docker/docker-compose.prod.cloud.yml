@@ -1,0 +1,299 @@
+# =============================================================================
+# Sentinel AI — Cloud-Managed Production Docker Compose Blueprint
+# =============================================================================
+# INFRASTRUCTURE PREPARATION ARTIFACT ONLY (NOT DEPLOYED).
+# Targets Managed PostgreSQL 16 + pgvector (RDS / Cloud SQL) and Managed Redis 7
+# with TLS (ElastiCache / Memorystore) instead of self-hosted DB/Redis containers.
+#
+# Usage (only after explicit approval & Secrets Manager env injection):
+#   docker compose -f infrastructure/docker/docker-compose.prod.cloud.yml up -d
+# =============================================================================
+
+services:
+  migrate:
+    image: ${SENTINEL_REGISTRY:?SENTINEL_REGISTRY must be set}/sentinel-api:${SENTINEL_IMAGE_TAG:?SENTINEL_IMAGE_TAG must be set}
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile.api.prod
+    container_name: sentinel-prod-migrate
+    command: ["alembic", "upgrade", "head"]
+    environment:
+      ENVIRONMENT: production
+      DEBUG: "false"
+      DATABASE_URL: ${MIGRATION_DATABASE_URL:?MIGRATION_DATABASE_URL must be set}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?JWT_SECRET_KEY must be set}
+    networks:
+      - sentinel_prod_internal
+    security_opt:
+      - no-new-privileges:true
+    restart: "no"
+
+  sandbox:
+    image: ${SENTINEL_REGISTRY:?SENTINEL_REGISTRY must be set}/sentinel-sandbox:${SENTINEL_IMAGE_TAG:?SENTINEL_IMAGE_TAG must be set}
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile.sandbox
+    container_name: sentinel-prod-sandbox-template
+    command: ["python", "-c", "pass"]
+    network_mode: none
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    cpus: 1.0
+    mem_limit: 256m
+    pids_limit: 64
+    restart: "no"
+
+  sandbox-proxy:
+    image: ${SENTINEL_REGISTRY:?SENTINEL_REGISTRY must be set}/sentinel-sandbox-proxy:${SENTINEL_IMAGE_TAG:?SENTINEL_IMAGE_TAG must be set}
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile.sandbox-proxy
+    container_name: sentinel-prod-sandbox-proxy
+    environment:
+      SANDBOX_ALLOWED_IMAGES: ${SENTINEL_REGISTRY:?SENTINEL_REGISTRY must be set}/sentinel-sandbox:${SENTINEL_IMAGE_TAG:?SENTINEL_IMAGE_TAG must be set},sentinel-sandbox:${SENTINEL_IMAGE_TAG:?SENTINEL_IMAGE_TAG must be set}
+      SANDBOX_SCRATCH_VOLUME: ${SANDBOX_SCRATCH_VOLUME:-sentinel_prod_sandbox_scratch}
+      SANDBOX_ALLOW_HOST_BINDS: "false"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ${SANDBOX_PROXY_CERTS_DIR:-../certs/sandbox/server}:/etc/sandbox-proxy/certs:ro
+    networks:
+      - sentinel_prod_sandbox
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+    logging:
+      driver: json-file
+      options:
+        max-size: "25m"
+        max-file: "5"
+    restart: unless-stopped
+
+  api:
+    image: ${SENTINEL_REGISTRY:?SENTINEL_REGISTRY must be set}/sentinel-api:${SENTINEL_IMAGE_TAG:?SENTINEL_IMAGE_TAG must be set}
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile.api.prod
+    container_name: sentinel-prod-api
+    environment:
+      APP_NAME: "Sentinel AI"
+      ENVIRONMENT: production
+      DEBUG: "false"
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      API_V1_PREFIX: /api/v1
+      CORS_ORIGINS: ${CORS_ORIGINS:?CORS_ORIGINS must be set}
+      DATABASE_URL: ${DATABASE_URL:?DATABASE_URL must be set}
+      REDIS_URL: ${REDIS_URL:?REDIS_URL must be set}
+      CELERY_BROKER_URL: ${CELERY_BROKER_URL:?CELERY_BROKER_URL must be set}
+      CELERY_RESULT_BACKEND: ${CELERY_RESULT_BACKEND:?CELERY_RESULT_BACKEND must be set}
+      REDIS_SSL_CERT_REQS: ${REDIS_SSL_CERT_REQS:-required}
+      REDIS_SSL_CA_CERTS: ${REDIS_SSL_CA_CERTS:-/etc/ssl/certs/ca-certificates.crt}
+      REDIS_SSL_CERTFILE: ${REDIS_SSL_CERTFILE:-}
+      REDIS_SSL_KEYFILE: ${REDIS_SSL_KEYFILE:-}
+      DOCKER_HOST: ${SANDBOX_DOCKER_HOST:-tcp://sandbox-proxy:2376}
+      DOCKER_TLS_VERIFY: "1"
+      DOCKER_CERT_PATH: /etc/sentinel/sandbox-certs
+      SANDBOX_IMAGE: ${SENTINEL_REGISTRY:?SENTINEL_REGISTRY must be set}/sentinel-sandbox:${SENTINEL_IMAGE_TAG:?SENTINEL_IMAGE_TAG must be set}
+      SANDBOX_DOCKER_RUNTIME: ${SANDBOX_DOCKER_RUNTIME:-runsc}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?JWT_SECRET_KEY must be set}
+      JWT_ALGORITHM: ${JWT_ALGORITHM:-HS256}
+      ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-30}
+      REFRESH_TOKEN_EXPIRE_DAYS: ${REFRESH_TOKEN_EXPIRE_DAYS:-7}
+      STORAGE_ROOT: /app/storage
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-50}
+      RATE_LIMIT_ENABLED: "true"
+      RATE_LIMIT_AUTH_REQUESTS: ${RATE_LIMIT_AUTH_REQUESTS:-10}
+      RATE_LIMIT_AUTH_WINDOW_SECONDS: ${RATE_LIMIT_AUTH_WINDOW_SECONDS:-60}
+      RATE_LIMIT_CHAT_REQUESTS: ${RATE_LIMIT_CHAT_REQUESTS:-20}
+      RATE_LIMIT_CHAT_WINDOW_SECONDS: ${RATE_LIMIT_CHAT_WINDOW_SECONDS:-60}
+      LLM_PROVIDER: ${LLM_PROVIDER:-gemini}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_FAST_MODEL: ${LLM_FAST_MODEL:-gemini-2.5-flash}
+      LLM_REASONING_MODEL: ${LLM_REASONING_MODEL:-gemini-2.5-pro}
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:-}
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:-}
+      GITHUB_APP_ID: ${GITHUB_APP_ID:-}
+      GITHUB_WEBHOOK_SECRET: ${GITHUB_WEBHOOK_SECRET:-}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      UVICORN_WORKERS: ${UVICORN_WORKERS:-4}
+      UVICORN_TIMEOUT_KEEP_ALIVE: ${UVICORN_TIMEOUT_KEEP_ALIVE:-30}
+      UVICORN_LIMIT_CONCURRENCY: ${UVICORN_LIMIT_CONCURRENCY:-200}
+      FORWARDED_ALLOW_IPS: ${FORWARDED_ALLOW_IPS:-172.28.0.0/16,10.20.0.0/16,127.0.0.1}
+    volumes:
+      - sentinel_prod_storage:/app/storage
+      - ${SANDBOX_CLIENT_CERTS_DIR:-../certs/sandbox/client}:/etc/sentinel/sandbox-certs:ro
+    networks:
+      - sentinel_prod_internal
+      - sentinel_prod_edge
+      - sentinel_prod_sandbox
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      sandbox-proxy:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2G
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "10"
+    restart: unless-stopped
+
+  worker:
+    image: ${SENTINEL_REGISTRY:?SENTINEL_REGISTRY must be set}/sentinel-worker:${SENTINEL_IMAGE_TAG:?SENTINEL_IMAGE_TAG must be set}
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile.worker.prod
+    container_name: sentinel-prod-worker
+    environment:
+      APP_NAME: "Sentinel AI"
+      ENVIRONMENT: production
+      DEBUG: "false"
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      DATABASE_URL: ${DATABASE_URL:?DATABASE_URL must be set}
+      REDIS_URL: ${REDIS_URL:?REDIS_URL must be set}
+      CELERY_BROKER_URL: ${CELERY_BROKER_URL:?CELERY_BROKER_URL must be set}
+      CELERY_RESULT_BACKEND: ${CELERY_RESULT_BACKEND:?CELERY_RESULT_BACKEND must be set}
+      REDIS_SSL_CERT_REQS: ${REDIS_SSL_CERT_REQS:-required}
+      REDIS_SSL_CA_CERTS: ${REDIS_SSL_CA_CERTS:-/etc/ssl/certs/ca-certificates.crt}
+      REDIS_SSL_CERTFILE: ${REDIS_SSL_CERTFILE:-}
+      REDIS_SSL_KEYFILE: ${REDIS_SSL_KEYFILE:-}
+      DOCKER_HOST: ${SANDBOX_DOCKER_HOST:-tcp://sandbox-proxy:2376}
+      DOCKER_TLS_VERIFY: "1"
+      DOCKER_CERT_PATH: /etc/sentinel/sandbox-certs
+      SANDBOX_IMAGE: ${SENTINEL_REGISTRY:?SENTINEL_REGISTRY must be set}/sentinel-sandbox:${SENTINEL_IMAGE_TAG:?SENTINEL_IMAGE_TAG must be set}
+      SANDBOX_SCRATCH_VOLUME: ${SANDBOX_SCRATCH_VOLUME:-sentinel_prod_sandbox_scratch}
+      SANDBOX_SCRATCH_DIR: /sandbox_scratch
+      SANDBOX_DOCKER_RUNTIME: ${SANDBOX_DOCKER_RUNTIME:-runsc}
+      SEMGREP_OFFLINE: "true"
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?JWT_SECRET_KEY must be set}
+      STORAGE_ROOT: /app/storage
+      LLM_PROVIDER: ${LLM_PROVIDER:-gemini}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_FAST_MODEL: ${LLM_FAST_MODEL:-gemini-2.5-flash}
+      LLM_REASONING_MODEL: ${LLM_REASONING_MODEL:-gemini-2.5-pro}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      CELERY_WORKER_CONCURRENCY: ${CELERY_WORKER_CONCURRENCY:-4}
+      CELERY_MAX_TASKS_PER_CHILD: ${CELERY_MAX_TASKS_PER_CHILD:-100}
+      CELERY_MAX_MEMORY_PER_CHILD_KB: ${CELERY_MAX_MEMORY_PER_CHILD_KB:-524288}
+    volumes:
+      - sentinel_prod_storage:/app/storage
+      - sentinel_prod_sandbox_scratch:/sandbox_scratch
+      - ${SANDBOX_CLIENT_CERTS_DIR:-../certs/sandbox/client}:/etc/sentinel/sandbox-certs:ro
+    networks:
+      - sentinel_prod_internal
+      - sentinel_prod_sandbox
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      sandbox:
+        condition: service_completed_successfully
+      sandbox-proxy:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "4.0"
+          memory: 4G
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "10"
+    restart: unless-stopped
+
+  frontend:
+    image: ${SENTINEL_REGISTRY:?SENTINEL_REGISTRY must be set}/sentinel-frontend:${SENTINEL_IMAGE_TAG:?SENTINEL_IMAGE_TAG must be set}
+    build:
+      context: ../../frontend
+      dockerfile: ../infrastructure/docker/Dockerfile.frontend.prod
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:?NEXT_PUBLIC_API_URL must be set}
+    container_name: sentinel-prod-frontend
+    environment:
+      NODE_ENV: production
+      NEXT_TELEMETRY_DISABLED: "1"
+    networks:
+      - sentinel_prod_edge
+    depends_on:
+      api:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1G
+    logging:
+      driver: json-file
+      options:
+        max-size: "25m"
+        max-file: "5"
+    restart: unless-stopped
+
+  reverse-proxy:
+    image: nginx:1.27-alpine
+    container_name: sentinel-prod-nginx
+    volumes:
+      - ../nginx/sentinel.prod.conf:/etc/nginx/conf.d/default.conf:ro
+    # Kept bound to loopback until explicit cutover approval & TLS cert mounting
+    ports:
+      - "127.0.0.1:8443:443"
+      - "127.0.0.1:8080:80"
+    networks:
+      - sentinel_prod_edge
+    depends_on:
+      api:
+        condition: service_healthy
+      frontend:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"
+    restart: unless-stopped
+
+networks:
+  sentinel_prod_internal:
+    driver: bridge
+  sentinel_prod_sandbox:
+    driver: bridge
+    internal: true
+  sentinel_prod_edge:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/16
+
+volumes:
+  sentinel_prod_storage:
+  sentinel_prod_sandbox_scratch:
+    name: "${SANDBOX_SCRATCH_VOLUME:-sentinel_prod_sandbox_scratch}"

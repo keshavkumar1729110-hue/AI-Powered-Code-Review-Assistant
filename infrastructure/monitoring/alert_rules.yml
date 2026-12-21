@@ -1,0 +1,108 @@
+# =============================================================================
+# Sentinel AI — Production Prometheus Alert Rules
+# =============================================================================
+
+groups:
+  - name: sentinel_availability_and_dependencies
+    rules:
+      - alert: SentinelAPIHealthDown
+        expr: probe_success{job="sentinel_api_health", instance=~".*:8000.*"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: "Sentinel API health probe failing"
+          description: "FastAPI /api/v1/health has failed health probes for > 1 minute."
+
+      - alert: SentinelFrontendDown
+        expr: probe_success{job="sentinel_api_health", instance=~".*:3000.*"} == 0
+        for: 2m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: "Sentinel Next.js frontend unreachable"
+          description: "Next.js server on port 3000 failed probes for > 2 minutes."
+
+      - alert: SentinelPostgresDown
+        expr: pg_up == 0
+        for: 1m
+        labels:
+          severity: critical
+          team: database
+        annotations:
+          summary: "PostgreSQL database is unreachable"
+          description: "postgres_exporter cannot reach sentinel_ai_prod."
+
+      - alert: SentinelPostgresConnectionsHigh
+        expr: sum(pg_stat_activity_count) / pg_settings_max_connections > 0.80
+        for: 5m
+        labels:
+          severity: warning
+          team: database
+        annotations:
+          summary: "PostgreSQL active connections > 80% of max_connections"
+          description: "Investigate connection pool saturation or stuck transactions."
+
+      - alert: SentinelRedisDown
+        expr: redis_up == 0
+        for: 1m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: "Redis instance is down"
+          description: "Celery broker, JWT revocation store, and rate limiter are impacted."
+
+      - alert: SentinelRedisMemoryCritical
+        expr: (redis_memory_used_bytes / redis_memory_max_bytes) > 0.85
+        for: 5m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "Redis memory > 85% (noeviction active)"
+          description: "Because maxmemory-policy is noeviction, Redis writes will fail at 100%."
+
+  - name: sentinel_workers_and_edge
+    rules:
+      - alert: SentinelCeleryWorkerOffline
+        expr: celery_workers == 0
+        for: 2m
+        labels:
+          severity: critical
+          team: backend
+        annotations:
+          summary: "No active Celery workers registered"
+          description: "Async code reviews and fix verifications are stalled."
+
+      - alert: SentinelCeleryQueueBacklog
+        expr: celery_queue_length > 50
+        for: 10m
+        labels:
+          severity: warning
+          team: backend
+        annotations:
+          summary: "Celery queue backlog exceeds 50 tasks"
+          description: "Scale worker replicas or inspect stuck tasks."
+
+      - alert: SentinelNginx5xxSpike
+        expr: sum(rate(nginx_http_requests_total{status=~"5.."}[5m])) / clamp_min(sum(rate(nginx_http_requests_total[5m])), 1) > 0.02
+        for: 3m
+        labels:
+          severity: high
+          team: backend
+        annotations:
+          summary: "HTTP 5xx error rate > 2% at edge proxy"
+          description: "Inspect API structured JSON logs by X-Request-ID."
+
+      - alert: SentinelDiskUsageHigh
+        expr: (1 - (node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"})) > 0.80
+        for: 10m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "Host filesystem utilization > 80%"
+          description: "Check /app/storage retention, Docker image cache, and backup pruning."

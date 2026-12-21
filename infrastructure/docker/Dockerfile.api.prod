@@ -1,0 +1,37 @@
+# Production FastAPI server image (multi-worker Uvicorn behind TLS reverse proxy)
+FROM python:3.12-slim
+
+WORKDIR /app
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/app \
+    HOME=/home/sentinel
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends docker-cli && \
+    rm -rf /var/lib/apt/lists/* && \
+    addgroup --system sentinel && \
+    adduser --system --home /home/sentinel --ingroup sentinel sentinel && \
+    pip install --no-cache-dir --upgrade "pip>=26.2.0"
+
+COPY backend/requirements.txt /app/backend/requirements.txt
+RUN pip install --no-cache-dir -r /app/backend/requirements.txt
+
+COPY backend /app/backend
+COPY engines /app/engines
+COPY ai /app/ai
+COPY integrations /app/integrations
+COPY alembic.ini /app/alembic.ini
+
+RUN mkdir -p /app/storage /home/sentinel && \
+    chown -R sentinel:sentinel /app /home/sentinel
+
+USER sentinel
+
+EXPOSE 8000
+
+HEALTHCHECK --interval=15s --timeout=5s --start-period=20s --retries=5 \
+    CMD python -c "import json, urllib.request; d = json.load(urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3))['data']; assert d['status'] == 'ok' and d['database'] == 'connected' and d['redis'] == 'connected'"
+
+CMD ["sh", "-c", "exec uvicorn backend.main:app --host \"${UVICORN_HOST:-0.0.0.0}\" --port \"${UVICORN_PORT:-8000}\" --workers \"${UVICORN_WORKERS:-4}\" --proxy-headers --forwarded-allow-ips \"${FORWARDED_ALLOW_IPS:-172.28.0.0/16,127.0.0.1}\" --timeout-keep-alive \"${UVICORN_TIMEOUT_KEEP_ALIVE:-30}\" --limit-concurrency \"${UVICORN_LIMIT_CONCURRENCY:-200}\" --no-access-log --log-level info"]

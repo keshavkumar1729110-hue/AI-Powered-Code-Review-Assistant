@@ -1,0 +1,201 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: sentinel-local-postgres
+    entrypoint:
+      - "sh"
+      - "-c"
+      - "mkdir -p /etc/postgresql/certs && cp /etc/postgresql/certs-src/server.crt /etc/postgresql/certs/server.crt && cp /etc/postgresql/certs-src/server.key /etc/postgresql/certs/server.key && chown -R postgres:postgres /etc/postgresql/certs && chmod 700 /etc/postgresql/certs && chmod 600 /etc/postgresql/certs/server.key && chmod 644 /etc/postgresql/certs/server.crt && exec docker-entrypoint.sh postgres -c ssl=on -c ssl_cert_file=/etc/postgresql/certs/server.crt -c ssl_key_file=/etc/postgresql/certs/server.key -c ssl_min_protocol_version=TLSv1.2 -c password_encryption=scram-sha-256 -c hnsw.ef_search=64 -c shared_buffers=256MB -c work_mem=8MB -c max_connections=100"
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_ADMIN_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD}
+    volumes:
+      - sentinel_local_pgdata:/var/lib/postgresql/data
+      - ./infrastructure/database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - ./infrastructure/certs/postgres:/etc/postgresql/certs-src:ro
+    networks:
+      - sentinel_local_internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_ADMIN_USER:-postgres} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: sentinel-local-redis
+    command:
+      - "redis-server"
+      - "/etc/redis/redis.prod.conf"
+      - "--requirepass"
+      - "${REDIS_PASSWORD}"
+      - "--maxmemory"
+      - "256mb"
+    volumes:
+      - sentinel_local_redisdata:/data
+      - ./infrastructure/redis/redis.prod.conf:/etc/redis/redis.prod.conf:ro
+      - ./infrastructure/certs/redis/server:/etc/redis/certs:ro
+    networks:
+      - sentinel_local_internal
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"${REDIS_PASSWORD}\" redis-cli --tls --cacert /etc/redis/certs/ca.crt --cert /etc/redis/certs/redis.crt --key /etc/redis/certs/redis.key ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  sandbox:
+    image: ${SENTINEL_REGISTRY:-sentinel-local}/sentinel-sandbox:${SENTINEL_IMAGE_TAG:-0.1.0}
+    container_name: sentinel-local-sandbox-template
+    command: ["python", "-c", "pass"]
+    network_mode: none
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    cpus: 1.0
+    mem_limit: 256m
+    pids_limit: 64
+    restart: "no"
+
+  sandbox-proxy:
+    image: ${SENTINEL_REGISTRY:-sentinel-local}/sentinel-sandbox-proxy:${SENTINEL_IMAGE_TAG:-0.1.0}
+    container_name: sentinel-local-sandbox-proxy
+    environment:
+      SANDBOX_ALLOWED_IMAGES: ${SENTINEL_REGISTRY:-sentinel-local}/sentinel-sandbox:${SENTINEL_IMAGE_TAG:-0.1.0},sentinel-sandbox:${SENTINEL_IMAGE_TAG:-0.1.0},sentinel-sandbox:latest
+      SANDBOX_SCRATCH_VOLUME: ${SANDBOX_SCRATCH_VOLUME:-sentinel_local_sandbox_scratch}
+      SANDBOX_ALLOW_HOST_BINDS: "false"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./infrastructure/certs/sandbox/server:/etc/sandbox-proxy/certs:ro
+    networks:
+      - sentinel_local_sandbox
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  migrate:
+    image: ${SENTINEL_REGISTRY:-sentinel-local}/sentinel-api:${SENTINEL_IMAGE_TAG:-0.1.0}
+    container_name: sentinel-local-migrate
+    command: ["alembic", "upgrade", "head"]
+    env_file:
+      - .env.local
+    networks:
+      - sentinel_local_internal
+    depends_on:
+      postgres:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+    restart: "no"
+
+  api:
+    image: ${SENTINEL_REGISTRY:-sentinel-local}/sentinel-api:${SENTINEL_IMAGE_TAG:-0.1.0}
+    container_name: sentinel-local-api
+    env_file:
+      - .env.local
+    environment:
+      DOCKER_HOST: tcp://sandbox-proxy:2376
+      DOCKER_TLS_VERIFY: "1"
+      DOCKER_CERT_PATH: /etc/sentinel/sandbox-certs
+      SANDBOX_IMAGE: ${SANDBOX_IMAGE:-sentinel-local/sentinel-sandbox:0.1.0}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - sentinel_local_storage:/app/storage
+      - ./infrastructure/certs/redis/client:/etc/redis/certs:ro
+      - ./infrastructure/certs/sandbox/client:/etc/sentinel/sandbox-certs:ro
+    networks:
+      - sentinel_local_internal
+      - sentinel_local_sandbox
+      - sentinel_local_edge
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+      sandbox-proxy:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  worker:
+    image: ${SENTINEL_REGISTRY:-sentinel-local}/sentinel-worker:${SENTINEL_IMAGE_TAG:-0.1.0}
+    container_name: sentinel-local-worker
+    env_file:
+      - .env.local
+    environment:
+      DOCKER_HOST: tcp://sandbox-proxy:2376
+      DOCKER_TLS_VERIFY: "1"
+      DOCKER_CERT_PATH: /etc/sentinel/sandbox-certs
+      SANDBOX_IMAGE: ${SANDBOX_IMAGE:-sentinel-local/sentinel-sandbox:0.1.0}
+      SANDBOX_SCRATCH_VOLUME: ${SANDBOX_SCRATCH_VOLUME:-sentinel_local_sandbox_scratch}
+      SANDBOX_SCRATCH_DIR: /sandbox_scratch
+      SEMGREP_OFFLINE: "true"
+    volumes:
+      - sentinel_local_storage:/app/storage
+      - sentinel_local_sandbox_scratch:/sandbox_scratch
+      - ./infrastructure/certs/redis/client:/etc/redis/certs:ro
+      - ./infrastructure/certs/sandbox/client:/etc/sentinel/sandbox-certs:ro
+    networks:
+      - sentinel_local_internal
+      - sentinel_local_sandbox
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+      sandbox:
+        condition: service_completed_successfully
+      sandbox-proxy:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  frontend:
+    image: ${SENTINEL_REGISTRY:-sentinel-local}/sentinel-frontend:${SENTINEL_IMAGE_TAG:-0.1.0}-local
+    container_name: sentinel-local-frontend
+    environment:
+      NODE_ENV: production
+      NEXT_TELEMETRY_DISABLED: "1"
+    ports:
+      - "127.0.0.1:3000:3000"
+    networks:
+      - sentinel_local_edge
+    depends_on:
+      api:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+networks:
+  sentinel_local_internal:
+    driver: bridge
+    internal: true
+  sentinel_local_sandbox:
+    driver: bridge
+    internal: true
+  sentinel_local_edge:
+    driver: bridge
+
+volumes:
+  sentinel_local_pgdata:
+  sentinel_local_redisdata:
+  sentinel_local_storage:
+  sentinel_local_sandbox_scratch:
+    name: "${SANDBOX_SCRATCH_VOLUME:-sentinel_local_sandbox_scratch}"

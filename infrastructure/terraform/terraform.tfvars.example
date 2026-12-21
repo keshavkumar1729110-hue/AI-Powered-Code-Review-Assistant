@@ -1,0 +1,38 @@
+# =============================================================================
+# Sentinel AI — Terraform Variables Template (NO REAL SECRETS)
+# =============================================================================
+# Copy to terraform.tfvars only when explicitly approved to provision.
+# Keep terraform.tfvars out of version control.
+
+aws_region            = "us-east-1"
+environment           = "production"
+sentinel_image_tag    = "0.1.0"
+sizing_tier           = "lean" # "lean" (single-region launch) or "ha" (Multi-AZ SLA)
+
+vpc_cidr              = "10.20.0.0/16"
+availability_zones    = ["us-east-1a", "us-east-1b"]
+admin_vpn_cidrs       = ["203.0.113.10/32"] # Replace with corporate VPN / bastion CIDR
+
+# KEEP FALSE DURING PREPARATION
+prod_root_domain      = "sentinel.example.com"
+enable_public_dns     = false
+expose_public_ingress = false
+
+# Managed Data Stores
+db_name                     = "sentinel_ai_prod"
+db_instance_class           = "db.m6i.large"
+db_allocated_storage_gb     = 100
+db_max_allocated_storage_gb = 500
+db_backup_retention_days    = 30
+
+redis_node_type               = "cache.t4g.medium"
+redis_snapshot_retention_days = 7
+
+# Compute
+app_instance_type     = "c6i.2xlarge"
+sandbox_instance_type = "m6i.large"
+ami_id                = "ami-replace-with-region-hardened-ubuntu-2404"
+
+# Retention
+log_retention_days               = 90
+backup_noncurrent_retention_days = 90

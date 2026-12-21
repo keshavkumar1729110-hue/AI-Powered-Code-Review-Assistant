@@ -1,0 +1,41 @@
+# Production Celery worker image (writable HOME for Semgrep, upgraded pip, non-root user)
+FROM python:3.12-slim
+
+WORKDIR /app
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/app \
+    HOME=/home/sentinel \
+    SEMGREP_SEND_METRICS=off \
+    SEMGREP_ENABLE_VERSION_CHECK=0 \
+    SEMGREP_OFFLINE=true \
+    SEMGREP_RULES_PATH=/home/sentinel/.semgrep/rules/p-python.yml
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends docker-cli && \
+    rm -rf /var/lib/apt/lists/* && \
+    addgroup --system sentinel && \
+    adduser --system --home /home/sentinel --ingroup sentinel sentinel && \
+    pip install --no-cache-dir --upgrade "pip>=26.2.0"
+
+COPY backend/requirements.txt /app/backend/requirements.txt
+COPY backend/requirements-worker.txt /app/backend/requirements-worker.txt
+RUN pip install --no-cache-dir -r /app/backend/requirements-worker.txt && \
+    pip install --no-cache-dir --no-deps --upgrade "mcp>=1.30.0,<2.0" "wcmatch>=11.2"
+
+COPY backend /app/backend
+COPY engines /app/engines
+COPY ai /app/ai
+COPY integrations /app/integrations
+
+RUN mkdir -p /app/storage /sandbox_scratch /home/sentinel/.semgrep/rules && \
+    python -c "import pathlib, urllib.request, yaml; data = urllib.request.urlopen('https://semgrep.dev/c/p/python', timeout=60).read(); parsed = yaml.safe_load(data); assert isinstance(parsed, dict) and parsed.get('rules'), 'Empty Semgrep p/python ruleset'; pathlib.Path('/home/sentinel/.semgrep/rules/p-python.yml').write_bytes(data)" && \
+    chown -R sentinel:sentinel /app /sandbox_scratch /home/sentinel
+
+USER sentinel
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=25s --retries=3 \
+    CMD celery -A backend.reviews.celery_app:celery_app inspect ping -d "celery@$(hostname)" --timeout=5 || exit 1
+
+CMD ["sh", "-c", "exec celery -A backend.reviews.celery_app:celery_app worker --loglevel=info --concurrency=\"${CELERY_WORKER_CONCURRENCY:-4}\" --max-tasks-per-child=\"${CELERY_MAX_TASKS_PER_CHILD:-100}\" --max-memory-per-child=\"${CELERY_MAX_MEMORY_PER_CHILD_KB:-524288}\" -Ofair --without-gossip --without-mingle"]

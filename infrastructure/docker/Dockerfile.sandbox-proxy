@@ -1,0 +1,17 @@
+# Hardened mTLS & policy-enforcing Docker Socket Proxy for Sentinel AI sandbox isolation
+FROM python:3.12-slim
+
+WORKDIR /app
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    SANDBOX_PROXY_HOST=0.0.0.0
+
+COPY infrastructure/sandbox-proxy/proxy.py /app/proxy.py
+
+EXPOSE 2376
+
+HEALTHCHECK --interval=15s --timeout=5s --start-period=5s --retries=3 \
+    CMD python -c "import os, ssl, socket; ctx = ssl.create_default_context(cafile=os.environ.get('SANDBOX_PROXY_CA_CERT', '/etc/sandbox-proxy/certs/ca.pem')); ctx.load_cert_chain(os.environ.get('SANDBOX_PROXY_HEALTH_CERT', '/etc/sandbox-proxy/certs/server.pem'), os.environ.get('SANDBOX_PROXY_HEALTH_KEY', '/etc/sandbox-proxy/certs/server-key.pem')); s = ctx.wrap_socket(socket.create_connection(('127.0.0.1', int(os.environ.get('SANDBOX_PROXY_PORT', '2376'))), timeout=3), server_hostname='sandbox-proxy'); s.sendall(b'GET /_ping HTTP/1.1\r\nHost: sandbox-proxy\r\nConnection: close\r\n\r\n'); data = s.recv(64); s.close(); assert b'200 OK' in data"
+
+CMD ["python", "/app/proxy.py"]
