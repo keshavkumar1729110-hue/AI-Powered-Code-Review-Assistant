@@ -2,6 +2,7 @@
 name = "sentinel-ai"
 version = "0.1.0"
 description = "Independent evidence-based AI code review and software intelligence platform."
+license = "Apache-2.0"
 requires-python = ">=3.11"
 
 [tool.pytest.ini_options]

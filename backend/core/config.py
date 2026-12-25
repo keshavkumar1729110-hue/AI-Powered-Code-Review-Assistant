@@ -65,6 +65,8 @@ class Settings(BaseSettings):
     rate_limit_auth_window_seconds: int = 60
     rate_limit_chat_requests: int = 20
     rate_limit_chat_window_seconds: int = 60
+    rate_limit_reviews_requests: int = 10
+    rate_limit_reviews_window_seconds: int = 60
 
     @field_validator("database_url", "migration_database_url", mode="before")
     @classmethod
@@ -78,6 +80,15 @@ class Settings(BaseSettings):
         if stripped.startswith("postgresql://"):
             return "postgresql+psycopg://" + stripped[len("postgresql://") :]
         return stripped
+
+    @field_validator("jwt_algorithm")
+    @classmethod
+    def validate_jwt_algorithm(cls, value: str) -> str:
+        allowed = {"HS256", "HS384", "HS512"}
+        algo = value.strip().upper()
+        if algo not in allowed:
+            raise ValueError(f"JWT_ALGORITHM must be one of {sorted(allowed)}.")
+        return algo
 
     @field_validator("jwt_secret_key")
     @classmethod

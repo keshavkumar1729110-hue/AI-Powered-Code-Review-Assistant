@@ -23,6 +23,7 @@ from backend.authentication.dependencies import OrgContext, require_org_role
 from backend.core.audit import record_audit_log
 from backend.core.config import get_settings
 from backend.core.errors import NotFoundError, success_response
+from backend.core.rate_limit import enforce_review_rate_limit
 from backend.db.models import (
     ChangedFile,
     Evidence,
@@ -203,6 +204,11 @@ async def submit_python_review(
     ctx: OrgContext = Depends(require_org_role(OrgRole.MEMBER)),
     db: Session = Depends(get_db),
 ):
+    enforce_review_rate_limit(
+        request,
+        user_id=str(ctx.user.id),
+        organization_id=str(ctx.organization.id),
+    )
     settings = get_settings()
     review_uuid = uuid.uuid4()
     project_dir = settings.storage_path / str(ctx.organization.id) / str(review_uuid)

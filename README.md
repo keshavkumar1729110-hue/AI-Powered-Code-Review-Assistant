@@ -58,3 +58,7 @@ docker compose up --build
 .\.venv\Scripts\python.exe -m ruff check backend tests
 cd frontend; npm.cmd run typecheck; npm.cmd run build
 ```
+
+## License
+
+Licensed under the [Apache License, Version 2.0](LICENSE). Copyright 2026 keshavkumar1729110-hue.

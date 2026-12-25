@@ -7,6 +7,7 @@ import uuid
 from fastapi import APIRouter, Body, Depends, Request, status
 from fastapi.security import HTTPAuthorizationCredentials
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from backend.authentication.dependencies import (
@@ -15,7 +16,7 @@ from backend.authentication.dependencies import (
     get_current_user,
     resolve_org_context,
 )
-from backend.authentication.revocation import revoke_token_payload
+from backend.authentication.revocation import consume_token_payload_once, revoke_token_payload
 from backend.authentication.schemas import (
     AuthTokenPayload,
     LoginRequest,
@@ -30,6 +31,7 @@ from backend.authentication.security import (
     create_refresh_token,
     decode_token,
     hash_password,
+    verify_dummy_password,
     verify_password,
 )
 from backend.core.audit import record_audit_log
@@ -41,11 +43,13 @@ from backend.core.errors import (
     ServiceUnavailableError,
     success_response,
 )
+from backend.core.logging import get_logger
 from backend.core.rate_limit import rate_limit_auth
 from backend.db.models import Membership, Organization, OrgRole, User
 from backend.db.session import get_db, set_rls_org_context, set_rls_user_context
 
 router = APIRouter(prefix="/auth", tags=["authentication"])
+logger = get_logger(__name__)
 
 
 def _slugify(name: str) -> str:
@@ -134,7 +138,11 @@ def register(
         request=request,
         details={"email": user.email, "organization_slug": org.slug},
     )
-    db.commit()
+    try:
+        db.commit()
+    except IntegrityError as exc:
+        db.rollback()
+        raise ConflictError("An account with this email already exists.") from exc
     db.refresh(user)
     return success_response(_build_auth_payload(user, db))
 
@@ -161,9 +169,24 @@ def login(
 
     normalized_email = body.email.strip().lower()
     user = db.execute(select(User).where(User.email == normalized_email)).scalar_one_or_none()
-    if user is None or not verify_password(body.password, user.password_hash):
+    if user is None:
+        verify_dummy_password(body.password)
+        logger.warning(
+            "Authentication failed",
+            extra={"extra_data": {"reason": "invalid_credentials"}},
+        )
+        raise AuthenticationError("Invalid email or password.")
+    if not verify_password(body.password, user.password_hash):
+        logger.warning(
+            "Authentication failed",
+            extra={"extra_data": {"reason": "invalid_credentials"}},
+        )
         raise AuthenticationError("Invalid email or password.")
     if not user.is_active:
+        logger.warning(
+            "Authentication failed",
+            extra={"extra_data": {"reason": "account_disabled"}},
+        )
         raise AuthenticationError("User account is disabled.")
 
     set_rls_user_context(db, user.id)
@@ -189,22 +212,49 @@ def login(
 @router.post("/refresh")
 def refresh_tokens(
     body: RefreshRequest,
+    request: Request,
     _: None = Depends(rate_limit_auth("refresh")),
     db: Session = Depends(get_db),
 ):
     payload = decode_token(body.refresh_token, expected_type="refresh")
     try:
         user_id = uuid.UUID(payload["sub"])
-    except ValueError as exc:
+    except (ValueError, KeyError, TypeError) as exc:
         raise AuthenticationError("Malformed subject identifier in refresh token.") from exc
 
     user = db.get(User, user_id)
     if user is None or not user.is_active:
+        logger.warning(
+            "Refresh failed",
+            extra={"extra_data": {"reason": "account_inactive_or_missing"}},
+        )
         raise AuthenticationError("User account is inactive or not found.")
 
     set_rls_user_context(db, user.id)
-    # Single-use refresh token rotation: revoke the consumed refresh token
-    revoke_token_payload(payload)
+    # Single-use refresh token rotation: atomically consume to prevent replay races
+    if not consume_token_payload_once(payload):
+        logger.warning(
+            "Refresh rejected",
+            extra={"extra_data": {"reason": "token_already_revoked"}},
+        )
+        raise AuthenticationError("Authentication token has been revoked.")
+
+    primary_membership = db.execute(
+        select(Membership).where(Membership.user_id == user.id).order_by(Membership.created_at.asc())
+    ).scalars().first()
+    if primary_membership is not None:
+        set_rls_org_context(db, primary_membership.organization_id)
+        record_audit_log(
+            db,
+            organization_id=primary_membership.organization_id,
+            actor_user_id=user.id,
+            action="user.token_refreshed",
+            resource_type="user",
+            resource_id=str(user.id),
+            request=request,
+        )
+        db.commit()
+
     return success_response(_build_auth_payload(user, db))
 
 
@@ -225,14 +275,31 @@ def logout(
         )
         revoke_token_payload(access_payload)
 
+    refresh_token_revoked = False
+    refresh_token_status = "not_provided"
     if body is not None and body.refresh_token:
-        refresh_payload = decode_token(
-            body.refresh_token,
-            expected_type="refresh",
-            check_revocation=False,
-        )
-        if refresh_payload.get("sub") == str(ctx.user.id):
-            revoke_token_payload(refresh_payload)
+        try:
+            refresh_payload = decode_token(
+                body.refresh_token,
+                expected_type="refresh",
+                check_revocation=False,
+            )
+            if refresh_payload.get("sub") == str(ctx.user.id):
+                revoke_token_payload(refresh_payload)
+                refresh_token_revoked = True
+                refresh_token_status = "revoked"
+            else:
+                refresh_token_status = "subject_mismatch"
+                logger.warning(
+                    "Logout ignored mismatched refresh token",
+                    extra={"extra_data": {"reason": "subject_mismatch"}},
+                )
+        except AuthenticationError:
+            refresh_token_status = "invalid_or_expired"
+            logger.info(
+                "Logout proceeded with invalid or expired refresh token",
+                extra={"extra_data": {"reason": "invalid_or_expired"}},
+            )
 
     record_audit_log(
         db,
@@ -242,9 +309,18 @@ def logout(
         resource_type="user",
         resource_id=str(ctx.user.id),
         request=request,
+        details={
+            "refresh_token_revoked": refresh_token_revoked,
+            "refresh_token_status": refresh_token_status,
+        },
     )
     db.commit()
-    return success_response({"logged_out": True})
+    return success_response(
+        {
+            "logged_out": True,
+            "refresh_token_revoked": refresh_token_revoked,
+        }
+    )
 
 
 @router.get("/me")

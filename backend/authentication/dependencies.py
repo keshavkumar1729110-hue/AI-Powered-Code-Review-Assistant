@@ -37,13 +37,13 @@ def get_current_user(
     db: Session = Depends(get_db),
 ) -> User:
     """Authenticate Bearer JWT and return the active User."""
-    if credentials is None or credentials.scheme.lower() != "bearer":
+    if credentials is None or credentials.scheme.lower() != "bearer" or not credentials.credentials.strip():
         raise AuthenticationError("Authentication credentials were not provided.")
 
-    payload = decode_token(credentials.credentials, expected_type="access")
+    payload = decode_token(credentials.credentials.strip(), expected_type="access")
     try:
-        user_id = uuid.UUID(payload["sub"])
-    except ValueError as exc:
+        user_id = uuid.UUID(str(payload["sub"]))
+    except (ValueError, KeyError, TypeError, AttributeError) as exc:
         raise AuthenticationError("Malformed subject identifier in token.") from exc
 
     user = db.get(User, user_id)
@@ -60,7 +60,7 @@ def resolve_org_context(
     db: Session = Depends(get_db),
 ) -> OrgContext:
     """Resolve and verify the user's membership in the target organization."""
-    raw_org_id = x_organization_id or org_id
+    raw_org_id = (x_organization_id or org_id or "").strip()
 
     if raw_org_id:
         try:

@@ -19,6 +19,10 @@ _SCRYPT_N = 2**14
 _SCRYPT_R = 8
 _SCRYPT_P = 1
 _DKLEN = 32
+_MAX_SCRYPT_N = 2**20
+_MAX_SCRYPT_R = 32
+_MAX_SCRYPT_P = 16
+_RESERVED_JWT_CLAIMS = frozenset({"sub", "type", "iat", "exp", "jti"})
 
 
 def hash_password(password: str) -> str:
@@ -47,19 +51,40 @@ def verify_password(password: str, stored_hash: str | None) -> bool:
         algo, n_s, r_s, p_s, salt_b64, hash_b64 = stored_hash.split("$")
         if algo != "scrypt":
             return False
+        n_val, r_val, p_val = int(n_s), int(r_s), int(p_s)
+        if (
+            n_val < 2
+            or n_val > _MAX_SCRYPT_N
+            or (n_val & (n_val - 1)) != 0
+            or r_val < 1
+            or r_val > _MAX_SCRYPT_R
+            or p_val < 1
+            or p_val > _MAX_SCRYPT_P
+        ):
+            return False
         salt = base64.b64decode(salt_b64.encode("ascii"))
         expected = base64.b64decode(hash_b64.encode("ascii"))
+        if not salt or not expected:
+            return False
         derived = hashlib.scrypt(
             password.encode("utf-8"),
             salt=salt,
-            n=int(n_s),
-            r=int(r_s),
-            p=int(p_s),
+            n=n_val,
+            r=r_val,
+            p=p_val,
             dklen=len(expected),
         )
         return hmac.compare_digest(derived, expected)
     except (ValueError, binascii.Error, TypeError):
         return False
+
+
+_DUMMY_PASSWORD_HASH = hash_password("SentinelTimingMitigation!Dummy#2026")
+
+
+def verify_dummy_password(password: str) -> None:
+    """Run constant-cost scrypt work when an account is missing to reduce timing leaks."""
+    verify_password(password, _DUMMY_PASSWORD_HASH)
 
 
 def create_token(
@@ -79,6 +104,9 @@ def create_token(
         "jti": str(uuid.uuid4()),
     }
     if extra_claims:
+        for key in extra_claims:
+            if key in _RESERVED_JWT_CLAIMS:
+                raise ValueError(f"Cannot override reserved JWT claim '{key}'.")
         payload.update(extra_claims)
     return jwt.encode(payload, settings.jwt_secret_key, algorithm=settings.jwt_algorithm)
 
@@ -113,6 +141,7 @@ def decode_token(
             token,
             settings.jwt_secret_key,
             algorithms=[settings.jwt_algorithm],
+            options={"require": ["exp", "sub", "iat", "type"]},
         )
     except jwt.ExpiredSignatureError as exc:
         raise AuthenticationError("Token has expired.") from exc

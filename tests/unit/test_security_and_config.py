@@ -205,6 +205,81 @@ def test_expired_jwt_is_rejected() -> None:
         decode_token(expired, expected_type="access")
 
 
+def test_settings_rejects_disallowed_jwt_algorithm() -> None:
+    with pytest.raises(ValidationError, match="JWT_ALGORITHM"):
+        Settings(jwt_algorithm="none")
+    with pytest.raises(ValidationError, match="JWT_ALGORITHM"):
+        Settings(jwt_algorithm="RS256")
+    assert Settings(jwt_algorithm="hs256").jwt_algorithm == "HS256"
+
+
+def test_jwt_requires_exp_iat_sub_type_and_protects_reserved_claims() -> None:
+    import jwt
+
+    from backend.authentication.security import verify_dummy_password
+    from backend.core.config import get_settings
+
+    uid = uuid.uuid4()
+    with pytest.raises(ValueError, match="reserved JWT claim"):
+        create_token(
+            subject=uid,
+            token_type="access",
+            expires_delta=timedelta(minutes=5),
+            extra_claims={"sub": "attacker"},
+        )
+
+    settings = get_settings()
+    token_without_exp = jwt.encode(
+        {"sub": str(uid), "type": "access", "iat": 1700000000, "jti": str(uuid.uuid4())},
+        settings.jwt_secret_key,
+        algorithm=settings.jwt_algorithm,
+    )
+    with pytest.raises(AuthenticationError):
+        decode_token(token_without_exp, expected_type="access")
+
+    # Malformed scrypt parameters are safely rejected
+    assert verify_password("StrongPassword123!", "scrypt$999$8$1$AAAA$BBBB") is False
+    assert verify_password("StrongPassword123!", "scrypt$16384$999$1$AAAA$BBBB") is False
+    # Constant-cost dummy check executes without error
+    verify_dummy_password("AnyPassword123!")
+
+
+def test_revocation_consume_once_prevents_replay_race(monkeypatch: pytest.MonkeyPatch) -> None:
+    from backend.authentication.revocation import TokenRevocationStore
+
+    store = TokenRevocationStore()
+    monkeypatch.setattr(TokenRevocationStore, "_redis_client", staticmethod(lambda: None))
+    jti = f"jti-{uuid.uuid4()}"
+    assert store.consume_once(jti, ttl_seconds=60) is True
+    assert store.consume_once(jti, ttl_seconds=60) is False
+    assert store.is_revoked(jti) is True
+
+    # Redis-backed atomic SET NX EX behavior
+    fake_data: dict[str, str] = {}
+
+    class _FakeRedisSetNx:
+        def ping(self) -> bool:
+            return True
+
+        def set(self, key: str, value: str, ex: int | None = None, nx: bool = False) -> bool:
+            if nx and key in fake_data:
+                return False
+            fake_data[key] = value
+            return True
+
+        def exists(self, key: str) -> int:
+            return 1 if key in fake_data else 0
+
+        def close(self) -> None:
+            return None
+
+    monkeypatch.setattr(TokenRevocationStore, "_redis_client", staticmethod(lambda: _FakeRedisSetNx()))
+    jti_redis = f"jti-r-{uuid.uuid4()}"
+    assert store.consume_once(jti_redis, ttl_seconds=60) is True
+    assert store.consume_once(jti_redis, ttl_seconds=60) is False
+    assert store.is_revoked(jti_redis) is True
+
+
 def test_json_logger_redacts_sensitive_fields() -> None:
     formatter = JsonFormatter()
     record = logging.LogRecord(

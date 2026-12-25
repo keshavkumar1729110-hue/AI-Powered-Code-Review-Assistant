@@ -151,3 +151,20 @@ def enforce_chat_rate_limit(request: Request, *, user_id: str) -> None:
         max_requests=settings.rate_limit_chat_requests,
         window_seconds=settings.rate_limit_chat_window_seconds,
     )
+
+
+def enforce_review_rate_limit(
+    request: Request,
+    *,
+    user_id: str,
+    organization_id: str,
+) -> None:
+    """Enforce review submission rate limit keyed by org, user ID, and client IP."""
+    settings = get_settings()
+    limiter = get_rate_limiter(request)
+    client_id = _client_identifier(request)
+    limiter.check(
+        bucket_key=f"reviews:{organization_id}:{user_id}:{client_id}",
+        max_requests=settings.rate_limit_reviews_requests,
+        window_seconds=settings.rate_limit_reviews_window_seconds,
+    )
